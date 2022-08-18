@@ -2,12 +2,18 @@ import { Service } from '@core/models/service.model';
 import { Offer } from '@core/models/offers.model';
 import { Notification } from '@core/models/notification.model';
 import { PaymentHistoryItem } from '@core/models/payment-history-item.model';
+import { Subscription } from "@core/models/subscription.model";
 
 export interface AppStateModel {
   isServicesLoading: boolean;
   servicesLoadedSuccess: boolean;
   servicesLoadedError: any;
   services: Service[] | null;
+
+  isSubscriptionsLoading: boolean;
+  subscriptionsLoadedSuccess: boolean;
+  subscriptionsLoadedError: any;
+  subscriptions: Subscription[] | null;
 
   isOfferCreating: boolean;
   offerCreatedSuccess: boolean;
@@ -39,6 +45,10 @@ export interface AppStateModel {
 
 export class GetServices {
   static readonly type = '[App] GetServices';
+}
+
+export class GetSubscriptions {
+  static readonly type = '[App] GetSubscriptions';
 }
 
 export class CreateOffer {

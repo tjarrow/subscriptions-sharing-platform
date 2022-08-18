@@ -5,9 +5,10 @@ import { AppStateModel } from "./app.actions";
 import { AppState } from "./app.state";
 import { Notification } from '@core/models/notification.model';
 import { PaymentHistoryItem } from "@core/models/payment-history-item.model";
+import { Subscription } from "@core/models/subscription.model";
 
 export class AppGetterState {
-  
+
   @Selector([AppState])
   static isServicesLoading(state: AppStateModel): boolean {
     return state.isServicesLoading;
@@ -26,6 +27,26 @@ export class AppGetterState {
   @Selector([AppState])
   static hasLoadedServices(state: AppStateModel): boolean {
     return Boolean(state.services);
+  }
+
+  @Selector([AppState])
+  static isSubscriptionsLoading(state: AppStateModel): boolean {
+    return state.isSubscriptionsLoading;
+  }
+
+  @Selector([AppState])
+  static subscriptionsLoadedError(state: AppStateModel): boolean {
+    return state.subscriptionsLoadedError;
+  }
+
+  @Selector([AppState])
+  static hasLoadedSubscriptions(state: AppStateModel): boolean {
+    return Boolean(state.subscriptions);
+  }
+
+  @Selector([AppState])
+  static subscriptionsInfo(state: AppStateModel): Subscription[] {
+    return state.subscriptions;
   }
 
   @Selector([AppState])

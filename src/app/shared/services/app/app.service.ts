@@ -55,4 +55,8 @@ export class AppService {
     return this.httpClient.post(`${environment.apiUrl}/payment/sources`, null);
   }
 
+  public getSubscriptions() {
+    return this.httpClient.get(`${environment.apiUrl}/subscriptions/userdata`)
+  }
+
 }
