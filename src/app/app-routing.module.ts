@@ -21,6 +21,10 @@ const routes: Routes = [
     loadChildren: () => import('./modules/start-saving/start-saving.module').then(m => m.StartSavingModule),
   },
   {
+    path: 'my-subscriptions',
+    loadChildren: () => import('./modules/my-subscriptions/my-subscriptions.module').then(m => m.MySubscriptionsModule),
+  },
+  {
     path: 'user-profile',
     loadChildren: () => import('./modules/user-profile/user-profile.module').then(m => m.UserProfileModule),
     canActivate: [AuthGuard],
