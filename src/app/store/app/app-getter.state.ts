@@ -6,6 +6,7 @@ import { AppState } from "./app.state";
 import { Notification } from '@core/models/notification.model';
 import { PaymentHistoryItem } from "@core/models/payment-history-item.model";
 import { Subscription } from "@core/models/subscription.model";
+import { SubscriptionOffer } from "@core/models/subscription-offer.model";
 
 export class AppGetterState {
 
@@ -45,8 +46,28 @@ export class AppGetterState {
   }
 
   @Selector([AppState])
-  static subscriptionsInfo(state: AppStateModel): Subscription[] {
-    return state.subscriptions;
+  static subscriptionsInfo(state: AppStateModel): [SubscriptionOffer[], Subscription[]] {
+    return [state.subscriptionOffers, state.subscriptions];
+  }
+
+  @Selector([AppState])
+  static isSubscriptionsOffersLoading(state: AppStateModel): boolean {
+    return state.isSubscriptionOffersLoading;
+  }
+
+  @Selector([AppState])
+  static subscriptionOffersLoadedError(state: AppStateModel): boolean {
+    return state.subscriptionOffersLoadedError;
+  }
+
+  @Selector([AppState])
+  static hasLoadedOfferSubscriptions(state: AppStateModel): boolean {
+    return Boolean(state.subscriptionOffers);
+  }
+
+  @Selector([AppState])
+  static subscriptionOffersInfo(state: AppStateModel): SubscriptionOffer[] {
+    return state.subscriptionOffers;
   }
 
   @Selector([AppState])

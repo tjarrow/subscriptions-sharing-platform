@@ -55,8 +55,16 @@ export class AppService {
     return this.httpClient.post(`${environment.apiUrl}/payment/sources`, null);
   }
 
-  public getSubscriptions() {
+  public getOffersAndSubscriptions() {
     return this.httpClient.get(`${environment.apiUrl}/subscriptions/userdata`)
+  }
+
+  public cancelSubscription(subscriptionId) {
+    this.httpClient.post(`${environment.apiUrl}/subscriptions/cancel/${subscriptionId}`, null);
+  }
+
+  public cancelOffer(offerId) {
+    this.httpClient.post(`${environment.apiUrl}/offers/cancel/${offerId}`, null);
   }
 
 }

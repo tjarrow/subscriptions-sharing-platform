@@ -3,6 +3,7 @@ import { Offer } from '@core/models/offers.model';
 import { Notification } from '@core/models/notification.model';
 import { PaymentHistoryItem } from '@core/models/payment-history-item.model';
 import { Subscription } from "@core/models/subscription.model";
+import { SubscriptionOffer } from "@core/models/subscription-offer.model";
 
 export interface AppStateModel {
   isServicesLoading: boolean;
@@ -14,6 +15,11 @@ export interface AppStateModel {
   subscriptionsLoadedSuccess: boolean;
   subscriptionsLoadedError: any;
   subscriptions: Subscription[] | null;
+
+  isSubscriptionOffersLoading: boolean;
+  subscriptionOffersLoadedSuccess: boolean;
+  subscriptionOffersLoadedError: any;
+  subscriptionOffers: SubscriptionOffer[] | null;
 
   isOfferCreating: boolean;
   offerCreatedSuccess: boolean;
@@ -49,6 +55,10 @@ export class GetServices {
 
 export class GetSubscriptions {
   static readonly type = '[App] GetSubscriptions';
+}
+
+export class GetSubscriptionOffers {
+  static readonly type = '[App] GetSubscriptionOffers';
 }
 
 export class CreateOffer {

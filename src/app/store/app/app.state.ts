@@ -23,7 +23,9 @@ import { AppStateModel,
          GetPaymentSource,
          ChangePaymentSource,
          SaveOfferDetails,
-         CheckSavedOffer} from './app.actions';
+         CheckSavedOffer,
+         GetSubscriptions,
+         GetSubscriptionOffers } from './app.actions';
 import { TokenExpired } from '../auth/auth.actions';
 import { Service } from '@core/models/service.model';
 import { Offer } from '@core/models/offers.model'
@@ -47,6 +49,11 @@ import { ModalService } from '@shared/services/modal/modal.service';
     subscriptionsLoadedSuccess: false,
     subscriptionsLoadedError: null,
     subscriptions: null,
+
+    isSubscriptionOffersLoading: false,
+    subscriptionOffersLoadedSuccess: false,
+    subscriptionOffersLoadedError: null,
+    subscriptionOffers: null,
 
     isOfferCreating: false,
     offerCreatedSuccess: false,
@@ -84,6 +91,83 @@ export class AppState implements NgxsOnInit {
 
   ngxsOnInit(ctx: StateContext<AppStateModel>) {
 
+  }
+
+  @Action(GetSubscriptions)
+  getSubscriptions(ctx: StateContext<AppStateModel>) {
+    const subscriptions = ctx.getState().subscriptions;
+    if (subscriptions) return;
+    ctx.patchState({
+      isSubscriptionsLoading: true,
+      subscriptionsLoadedSuccess: false,
+      subscriptionsLoadedError: null,
+    });
+    return this.appService.getOffersAndSubscriptions().pipe(
+      tap((result: SubscriptionDto) => {
+        const newSubscriptions = result.subscriptions.map(subscription => (
+          {
+            id: subscription.id,
+            slot: subscription.slot
+          }
+        ));
+        const newSubscriptionOffers = result.offers.map(offer => (
+          {
+            id: offer.id,
+            slotsCount: offer.slotsCount,
+            freeSlotsCount: offer.freeSlotsCount,
+            plan: offer.plan,
+            slots: offer.slots,
+            status: offer.status
+          }
+        ));
+        ctx.patchState({
+          subscriptions: newSubscriptions,
+          subscriptionOffers: newSubscriptionOffers,
+          isSubscriptionsLoading: false,
+          subscriptionsLoadedSuccess: true,
+        });
+      }, (err) => {
+        ctx.patchState({
+          subscriptionsLoadedError: err,
+          isSubscriptionsLoading: false,
+        });
+      })
+    )
+  }
+
+  @Action(GetSubscriptionOffers)
+  GetSubscriptionOffers(ctx: StateContext<AppStateModel>) {
+    const offers = ctx.getState().offers;
+    if (offers) return;
+    ctx.patchState({
+      isSubscriptionOffersLoading: true,
+      subscriptionOffersLoadedSuccess: false,
+      subscriptionOffersLoadedError: null,
+    });
+    return this.appService.getOffersAndSubscriptions().pipe(
+      tap((result: SubscriptionDto) => {
+        const newSubscriptionOffers = result.offers.map(offer => (
+          {
+            id: offer.id,
+            slotsCount: offer.slotsCount,
+            freeSlotsCount: offer.freeSlotsCount,
+            plan: offer.plan,
+            slots: offer.slots,
+            status: offer.status
+          }
+        ));
+        ctx.patchState({
+          subscriptionOffers: newSubscriptionOffers,
+          isSubscriptionOffersLoading: false,
+          subscriptionOffersLoadedSuccess: true,
+        });
+      }, (err) => {
+        ctx.patchState({
+          subscriptionsLoadedError: err,
+          isSubscriptionsLoading: false,
+        });
+      })
+    )
   }
 
   @Action(GetServices)
@@ -168,8 +252,6 @@ export class AppState implements NgxsOnInit {
     });
     return of(null);
   }
-
-
 
   @Action(GetOffers)
   getOffers(ctx: StateContext<AppStateModel>, action: GetOffers) {
