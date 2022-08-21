@@ -4,6 +4,7 @@ export interface OfferService {
   id: number;
   name: string;
   description: string;
+  logoId?: number
 }
 
 export interface OfferPlan extends Plan {

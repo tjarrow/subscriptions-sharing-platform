@@ -1,18 +1,6 @@
-import { Plan } from "@core/models/service.model";
 import {SubscriptionSlot} from "@core/models/subscription-slot.model";
 
-export interface Subscription {
+export interface Subscription { //commented fields should be moved to Offer model
   id: number;
-  uuid: string; //check if needed
-  username: string;
-  password: string;
-  isPublic: boolean;
-  isCancelling: boolean;
-  plan: Plan;
-  slots: SubscriptionSlot[]
-  slotsCount: number;
-  freeSlotsCount: number;
-  status: number;
-  hasNewOffer: boolean;
-  maxSlots: number
+  slot: SubscriptionSlot;
 }
