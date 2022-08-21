@@ -207,7 +207,8 @@
     padding: 14px 25px;
     font-size: 18px;
     font-weight: 500;
-    letter-spacing: 0.02em;
+    margin-left: 23px;
+    letter-spacing: normal;
 
     @include respond-to(md) {
       margin-top: 0;
@@ -311,3 +312,4 @@
     }
   }
 }
+
