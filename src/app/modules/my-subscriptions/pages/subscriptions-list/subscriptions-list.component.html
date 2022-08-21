@@ -10,11 +10,11 @@
   </div>
 </section>
 <ul class="row row--market2">
-  <li class="col col--market5" *ngFor="let subscription of subscriptions; let cardIdx = index" >
+  <li class="col col--market5" *ngFor="let subscription of subscriptions; let cardIdx = index">
     <a [routerLink]="subscription.slot.offer.plan.service.name | lowercase | snakeCase" class="market-service market-service--with-price">
       <div class="subscription-offer-card__header-wrapper">
         <img class="subscription-card__ownership-label" src="assets/images/subscription-card/subscriber-label.png" alt="">
-        <div class="subscription-card__decor-box">
+        <div class="subscription-card__decor-box subscription-offer-card__decor-box-shadowed">
           <span class="subscription-card__decor"></span>
         </div>
         <div class="subscription-offer-card__status">{{getSubscriptionStatus(subscription.slot.status)}}</div>
@@ -54,7 +54,7 @@
   <li class="col col--market5" *ngFor="let subscriptionOffer of subscriptionOffers; let cardIdx = index">
     <a [routerLink]="subscriptionOffer.plan.service.name | lowercase | snakeCase" class="market-service market-service--with-price">      <div class="subscription-offer-card__header-wrapper">
       <img class="subscription-card__ownership-label" src="assets/images/subscription-card/owner-label.png" alt="">
-      <div class="subscription-card__decor-box">
+      <div class="subscription-card__decor-box subscription-offer-card__decor-box-shadowed">
         <span class="subscription-card__decor"></span>
       </div>
       <div class="subscription-offer-card__status">{{getSubscriptionStatus(subscriptionOffer.status)}}</div>
