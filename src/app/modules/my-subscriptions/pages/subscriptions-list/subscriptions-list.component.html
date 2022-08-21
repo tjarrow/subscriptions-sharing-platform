@@ -5,15 +5,96 @@
           <a href="market.html" class="return__link"></a>
           My Subscriptions
         </span>
-      <a href="#" class="button button--blue button--add-subscription">Add New</a>
+      <a href="/market" class="button button--blue button--add-subscription">Add New</a>
     </h1>
   </div>
 </section>
-<section class="section section--ellipse section--ellipse-with-image">
-  <div class="container">
-    <img src="images/market/tablets.svg" alt="" class="section__image">
-    <h2 class="section__header">You have not any subscriptions yet.</h2>
-    <p class="section__description">Share your subscriptions among our friendly community or subscribe</p>
-    <a href="index.html" class="button button--black button--get-support">Let’s go!</a>
-  </div>
-</section>
+<ul class="row row--market2">
+  <li class="col col--market5" *ngFor="let subscription of subscriptions; let cardIdx = index" >
+    <a [routerLink]="subscription.slot.offer.plan.service.name | lowercase | snakeCase" class="market-service market-service--with-price">
+      <div class="subscription-offer-card__header-wrapper">
+        <img class="subscription-card__ownership-label" src="assets/images/subscription-card/subscriber-label.png" alt="">
+        <div class="subscription-card__decor-box">
+          <span class="subscription-card__decor"></span>
+        </div>
+        <div class="subscription-offer-card__status">{{getSubscriptionStatus(subscription.slot.status)}}</div>
+      </div>
+      <img class="subscription-offer-card__card-img" src="{{getOfferServiceImg(subscription.slot.offer.plan.service)}}"
+           [alt]="subscription.slot.offer.plan.service.name">
+      <div class="subscription-offer-card__plan-name">{{subscription.slot.offer.plan.name}}</div>
+      <div class="price">
+        <p class="price__title">Price from:</p>
+        <div class="price__wrapper">
+          <span class="price__small">S<span class="price__dollar">$</span></span>
+          {{ getSubServicePrice(subscription.slot.offer) }}
+          <span class="price__small">/mo
+              </span></div>
+      </div>
+      <div class="subscription-offer-card__subscribers-title">Subscribers</div>
+      <div class="subscription-offer-card__subscribers-block">
+        <div *ngFor="let slot of subscription.slot.offer.slots.slice(0, 4); let slotIdx = index">
+            <span id="{{slotIdx}}" *ngIf="slotId === slotIdx && cardId === cardIdx && slot.buyer" class="subscription-offer-card__subscriber-name-prompt">
+              {{getSubscriberName(slot)}}
+            </span>
+          <img (mouseover)="showCurrentSubscriberName(slotIdx, cardIdx)"
+               (mouseleave)="cardId = null"
+               class="subscription-offer-card__subscriber-img">
+        </div>
+        <span class="subscription-offer-card__current-subs-num">{{displayCurrentNumberOfSubscribers(subscription.slot.offer.slots)}}</span>
+        <span class="subscription-offer-card__total-subs-num">/{{subscription.slot.offer.slots.length}}</span>
+      </div>
+      <button [disabled]="getSubscriptionStatus(subscription.slot.status) == 'On Hold'"
+              class="subscription-offer-card__cancel-btn"
+              (click)="openCancelSubscriptionModal(subscription.id, 'subscription')"
+      >Cancel</button>
+    </a>
+  </li>
+</ul>
+<ul class="row row--market2">
+  <li class="col col--market5" *ngFor="let subscriptionOffer of subscriptionOffers; let cardIdx = index">
+    <a [routerLink]="subscriptionOffer.plan.service.name | lowercase | snakeCase" class="market-service market-service--with-price">      <div class="subscription-offer-card__header-wrapper">
+      <img class="subscription-card__ownership-label" src="assets/images/subscription-card/owner-label.png" alt="">
+      <div class="subscription-card__decor-box">
+        <span class="subscription-card__decor"></span>
+      </div>
+      <div class="subscription-offer-card__status">{{getSubscriptionStatus(subscriptionOffer.status)}}</div>
+    </div>
+      <img class="subscription-offer-card__card-img" src="{{getOfferServiceImg(subscriptionOffer.plan.service)}}"
+           [alt]="subscriptionOffer.plan.service.name">
+      <div class="subscription-offer-card__plan-name">{{subscriptionOffer.plan.name}}</div>
+      <div class="price">
+        <p class="price__title">Price from:</p>
+        <div class="price__wrapper">
+          <span class="price__small">S<span class="price__dollar">$</span></span>
+          {{ getSubServicePrice(subscriptionOffer) }}
+          <span class="price__small">/mo</span>
+        </div>
+      </div>
+      <div class="subscription-offer-card__subscribers-title">Subscribers</div>
+      <div class="subscription-offer-card__subscribers-block">
+        <div *ngFor="let slot of subscriptionOffer.slots.slice(0, 4); let slotIdx = index">
+            <span id="{{slotIdx}}" *ngIf="slotId === slotIdx && cardId === cardIdx && slot.buyer" class="subscription-offer-card__subscriber-name-prompt">
+              {{getSubscriberName(slot)}}
+            </span>
+          <img (mouseover)="showCurrentSubscriberName(slotIdx, cardIdx)"
+               (mouseleave)="cardId = null"
+               class="subscription-offer-card__subscriber-img">
+        </div>
+        <span class="subscription-offer-card__current-subs-num">{{displayCurrentNumberOfSubscribers(subscriptionOffer.slots)}}</span>
+        <span class="subscription-offer-card__total-subs-num">/{{subscriptionOffer.slots.length}}</span>
+      </div>
+      <div class="subscription-offer-card__cancel-btn" (click)="openCancelSubscriptionModal(subscriptionOffer.id, 'offer')">Cancel</div>
+    </a>
+  </li>
+</ul>
+<ng-container *ngIf="(subscriptions && !subscriptions.length) || (subscriptionOffers && !subscriptionOffers.length)">
+  <section class="section section--ellipse subscription-offer-card__empty-page-background">
+    <div class="container">
+      <img src="assets/images/tablets.svg" alt="" class="subscription-offer-card__tablets-img">
+      <h2 class="section__header">You have not any subscriptions yet.</h2>
+      <p class="section__description">Share your subscriptions among our friendly community or subscribe</p>
+      <a href="index.html" class="button button--black button--get-support">Let’s go!</a>
+    </div>
+  </section>
+</ng-container>
+
