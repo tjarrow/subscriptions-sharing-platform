@@ -89,11 +89,13 @@
   &__header-wrapper {
     display: flex;
     align-items: center;
+    width: 210px;
   }
 
   &__status {
     font-weight: 600;
-    margin-left: 20px;
+    font-size: 14px;
+    margin-left: 10px;
   }
 
   &__tablets-img {
