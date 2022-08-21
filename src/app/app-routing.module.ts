@@ -23,6 +23,7 @@ const routes: Routes = [
   {
     path: 'my-subscriptions',
     loadChildren: () => import('./modules/my-subscriptions/my-subscriptions.module').then(m => m.MySubscriptionsModule),
+    canActivate: [AuthGuard],
   },
   {
     path: 'user-profile',
