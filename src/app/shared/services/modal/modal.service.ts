@@ -16,6 +16,9 @@ export class ModalService {
   private size: "sm" | "md" | "xl";
   private renderer: Renderer2;
 
+  public cancelledItemType: string;
+  public cancelledItemId: number;
+
   private modalCloseEvent$: Subject<any | null> = null;
 
   constructor(private router: Router,
@@ -30,6 +33,11 @@ export class ModalService {
 
   public getCurrentModalType() {
     return this.modalType;
+  }
+
+  public getDataForCancelSubscriptionOrOffer(id: number, type: string) {
+    this.cancelledItemType = type;
+    this.cancelledItemId = id;
   }
 
   public getModalSize() {

@@ -12,4 +12,5 @@ export enum ModalPath {
   DeleteProfileImage = "deleteProfileImage",
   EditUserInfo = 'editUserInfo',
   ChangePassword = 'changePassword',
+  CancelSubscription = 'cancelSubscription'
 }

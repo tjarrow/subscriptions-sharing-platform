@@ -10,6 +10,7 @@ import { SuccessfullyPlacedModalComponent } from './components/successfully-plac
 import { SignOutModalComponent } from './components/sign-out-modal/sign-out-modal.component';
 import { SuccessfullySharedModalComponent } from './components/successfully-shared-modal/successfully-shared-modal.component';
 import { SuccessfullyChangedModalComponent } from "./components/successfully-changed-modal/successfully-changed-modal.component";
+import { CancelSubscriptionModalComponent } from './components/cancel-subscription-modal/cancel-subscription-modal.component';
 
 @NgModule({
   declarations: [
@@ -20,6 +21,7 @@ import { SuccessfullyChangedModalComponent } from "./components/successfully-cha
     SignOutModalComponent,
     SuccessfullySharedModalComponent,
     SuccessfullyChangedModalComponent,
+    CancelSubscriptionModalComponent,
   ],
   imports: [
     CommonModule,

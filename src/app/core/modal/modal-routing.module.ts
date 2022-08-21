@@ -9,6 +9,7 @@ import { ForgotPasswordModalComponent } from './components/forgot-password-modal
 import { SuccessfullyPlacedModalComponent } from './components/successfully-placed-modal/successfully-placed-modal.component';
 import { SuccessfullySharedModalComponent } from './components/successfully-shared-modal/successfully-shared-modal.component';
 import { SuccessfullyChangedModalComponent } from "./components/successfully-changed-modal/successfully-changed-modal.component";
+import { CancelSubscriptionModalComponent } from "@core/modal/components/cancel-subscription-modal/cancel-subscription-modal.component";
 
 const routes: Routes = [
   {
@@ -43,6 +44,10 @@ const routes: Routes = [
       {
         path: ModalPath.SuccessfullyChanged,
         component: SuccessfullyChangedModalComponent,
+      },
+      {
+        path: ModalPath.CancelSubscription,
+        component: CancelSubscriptionModalComponent
       }
     ],
   },
