@@ -69,15 +69,27 @@ export class SubscriptionsListComponent implements OnInit, OnDestroy {
   }
 
   getSubscriberName(slot) {
+    const currentUserEmail = JSON.parse(localStorage.getItem('auth.email'));
     if (slot.buyer) {
+      if (slot.buyer.email == currentUserEmail) {
+        return `It is mine`;
+      }
       const lastNameLetter = slot.buyer.last_name[0];
-      return `${slot.buyer.first_name} ${lastNameLetter}`
+      return `${slot.buyer.first_name} ${lastNameLetter}`;
     }
   }
 
   showCurrentSubscriberName(slotIdx, cardIdx) {
      this.slotId = slotIdx;
      this.cardId = cardIdx;
+  }
+
+  getSubscriberImg(slot) {
+    if (slot.buyer && slot.buyer.logoUrl) {
+      return slot.buyer.logoUrl
+    } else {
+      return 'https://t4.ftcdn.net/jpg/02/29/75/83/360_F_229758328_7x8jwCwjtBMmC6rgFzLFhZoEpLobB6L8.jpg'
+    }
   }
 
   getSubscriptionStatus(status) {

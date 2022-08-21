@@ -38,6 +38,7 @@
             </span>
           <img (mouseover)="showCurrentSubscriberName(slotIdx, cardIdx)"
                (mouseleave)="cardId = null"
+               src="{{getSubscriberImg(slot)}}"
                class="subscription-offer-card__subscriber-img">
         </div>
         <span class="subscription-offer-card__current-subs-num">{{displayCurrentNumberOfSubscribers(subscription.slot.offer.slots)}}</span>
@@ -78,6 +79,7 @@
             </span>
           <img (mouseover)="showCurrentSubscriberName(slotIdx, cardIdx)"
                (mouseleave)="cardId = null"
+               src="{{getSubscriberImg(slot)}}"
                class="subscription-offer-card__subscriber-img">
         </div>
         <span class="subscription-offer-card__current-subs-num">{{displayCurrentNumberOfSubscribers(subscriptionOffer.slots)}}</span>
