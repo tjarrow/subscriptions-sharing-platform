@@ -25,12 +25,13 @@ export class CancelSubscriptionModalComponent implements OnInit {
 
   confirmSubscriptionCancelling() {
     this.modalService.closeModal();
-    return this.itemType == "offer" ? this.appService.cancelOffer(this.offerId)
-      : this.appService.cancelSubscription(this.subscriptionId);
+    this.router.navigateByUrl('/my-subscriptions');
+    return this.itemType == "offer" ? this.appService.cancelOffer(this.offerId).subscribe()
+      : this.appService.cancelSubscription(this.subscriptionId).subscribe();
   }
 
   handleCloseClick() {
     this.modalService.closeModal();
-    this.router.navigate(['/my-subscriptions']);
+    this.router.navigateByUrl('/my-subscriptions');
   }
 }

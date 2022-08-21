@@ -60,11 +60,11 @@ export class AppService {
   }
 
   public cancelSubscription(subscriptionId) {
-    this.httpClient.post(`${environment.apiUrl}/subscriptions/cancel/${subscriptionId}`, null);
+    return this.httpClient.post(`${environment.apiUrl}/subscriptions/cancel/${subscriptionId}`, null);
   }
 
   public cancelOffer(offerId) {
-    this.httpClient.post(`${environment.apiUrl}/offers/cancel/${offerId}`, null);
+    return this.httpClient.patch(`${environment.apiUrl}/offers/cancel/${offerId}`, null);
   }
 
 }
