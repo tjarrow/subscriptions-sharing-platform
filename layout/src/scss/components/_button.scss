@@ -209,6 +209,7 @@
     font-weight: 500;
     margin-left: 23px;
     letter-spacing: normal;
+    color: #FFFFFF !important;
 
     @include respond-to(md) {
       margin-top: 0;

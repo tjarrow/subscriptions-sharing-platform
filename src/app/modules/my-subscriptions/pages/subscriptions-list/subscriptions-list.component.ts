@@ -12,6 +12,7 @@ import { ModalPath } from "@core/modal/modal-routes.model";
 import { ModalService } from "@shared/services/modal/modal.service";
 import { SubscriptionSlot } from "@core/models/subscription-slot.model";
 import { AuthGetterState } from "@store/auth/auth-getter.state";
+import { Router } from "@angular/router";
 
 @Component({
   selector: 'app-subscriptions-list',
@@ -31,7 +32,8 @@ export class SubscriptionsListComponent implements OnInit, OnDestroy {
   @Select(AuthGetterState.isAuthenticated) isAuthenticated$: Observable<boolean>;
 
   constructor(private store: Store,
-              private modalService: ModalService) { }
+              private modalService: ModalService,
+              private router: Router) { }
 
   ngOnInit(): void {
     this.store.dispatch(new GetSubscriptions())
@@ -77,6 +79,10 @@ export class SubscriptionsListComponent implements OnInit, OnDestroy {
       const lastNameLetter = slot.buyer.last_name[0];
       return `${slot.buyer.first_name} ${lastNameLetter}`;
     }
+  }
+
+  navigateToMarket() {
+    this.router.navigate(['/market'])
   }
 
   showCurrentSubscriberName(slotIdx, cardIdx) {

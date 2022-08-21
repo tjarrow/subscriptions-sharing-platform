@@ -5,7 +5,7 @@
           <a href="market.html" class="return__link"></a>
           My Subscriptions
         </span>
-      <a href="/market" class="button button--blue button--add-subscription">Add New</a>
+      <a (click)="navigateToMarket()" class="button button--blue button--add-subscription">Add New</a>
     </h1>
   </div>
 </section>
@@ -85,7 +85,7 @@
         <span class="subscription-offer-card__current-subs-num">{{displayCurrentNumberOfSubscribers(subscriptionOffer.slots)}}</span>
         <span class="subscription-offer-card__total-subs-num">/{{subscriptionOffer.slots.length}}</span>
       </div>
-      <div class="subscription-offer-card__cancel-btn" (click)="openCancelSubscriptionModal(subscriptionOffer.id, 'offer')">Cancel</div>
+      <button [disabled]="getSubscriptionStatus(subscriptionOffer.status) == 'On Hold'" class="subscription-offer-card__cancel-btn" (click)="openCancelSubscriptionModal(subscriptionOffer.id, 'offer')">Cancel</button>
     </a>
   </li>
 </ul>
