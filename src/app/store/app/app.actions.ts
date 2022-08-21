@@ -21,6 +21,14 @@ export interface AppStateModel {
   subscriptionOffersLoadedError: any;
   subscriptionOffers: SubscriptionOffer[] | null;
 
+  isOfferCancelling: boolean;
+  offerCancelledSuccess: boolean;
+  offerCancelledError: any;
+
+  isSubscriptionCancelling: boolean;
+  subscriptionCancelledSuccess: boolean;
+  subscriptionCancelledError: any;
+
   isOfferCreating: boolean;
   offerCreatedSuccess: boolean;
   offerCreatedError: any;
@@ -64,6 +72,16 @@ export class GetSubscriptionOffers {
 export class CreateOffer {
   static readonly type = '[App] CreateOffer';
   constructor(public payload: { plan: { id: number }, slotsCount: number }) { }
+}
+
+export class CancelOffer {
+  static readonly type = '[App] CancelOffer';
+  constructor(public payload: { offerId: number }) { }
+}
+
+export class CancelSubscription {
+  static readonly type = '[App] CancelSubscription';
+  constructor(public payload: { subscriptionId: number }) { }
 }
 
 export class ClearOfferCreationState {

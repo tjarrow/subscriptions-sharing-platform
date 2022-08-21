@@ -59,12 +59,12 @@ export class AppService {
     return this.httpClient.get(`${environment.apiUrl}/subscriptions/userdata`)
   }
 
-  public cancelSubscription(subscriptionId) {
-    return this.httpClient.post(`${environment.apiUrl}/subscriptions/cancel/${subscriptionId}`, null);
+  public cancelSubscription(payload: {subscriptionId: number}) {
+    return this.httpClient.post(`${environment.apiUrl}/subscriptions/cancel/${payload.subscriptionId}`, null);
   }
 
-  public cancelOffer(offerId) {
-    return this.httpClient.patch(`${environment.apiUrl}/offers/cancel/${offerId}`, null);
+  public cancelOffer(payload: {offerId: number}) {
+    return this.httpClient.patch(`${environment.apiUrl}/offers/cancel/${payload.offerId}`, null);
   }
 
 }

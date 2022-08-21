@@ -1,31 +1,35 @@
 import { Action, State, StateContext, NgxsOnInit } from '@ngxs/store';
 import { Injectable } from '@angular/core';
 import { take, tap } from 'rxjs/operators';
-import { AppStateModel,
-         GetServices,
-         CreateOffer,
-         ClearOfferCreationState,
-         GetOffers,
-         GetOfferById,
-         CreateSubscription,
-         ClearSubscriptionCreationState,
-         ShowSupportForm,
-         CloseSupportForm,
-         GetSupport,
-         ClearGettingSupportState,
-         NotifyUser,
-         HideNotification,
-         HideAllNotifications,
-         ClearSubscriptions,
-         GetPaymentHistory,
-         ClearPaymentHistoryState,
-         CancelPaymentIntent,
-         GetPaymentSource,
-         ChangePaymentSource,
-         SaveOfferDetails,
-         CheckSavedOffer,
-         GetSubscriptions,
-         GetSubscriptionOffers } from './app.actions';
+import {
+  AppStateModel,
+  GetServices,
+  CreateOffer,
+  ClearOfferCreationState,
+  GetOffers,
+  GetOfferById,
+  CreateSubscription,
+  ClearSubscriptionCreationState,
+  ShowSupportForm,
+  CloseSupportForm,
+  GetSupport,
+  ClearGettingSupportState,
+  NotifyUser,
+  HideNotification,
+  HideAllNotifications,
+  ClearSubscriptions,
+  GetPaymentHistory,
+  ClearPaymentHistoryState,
+  CancelPaymentIntent,
+  GetPaymentSource,
+  ChangePaymentSource,
+  SaveOfferDetails,
+  CheckSavedOffer,
+  GetSubscriptions,
+  GetSubscriptionOffers,
+  CancelOffer,
+  CancelSubscription
+} from './app.actions';
 import { TokenExpired } from '../auth/auth.actions';
 import { Service } from '@core/models/service.model';
 import { Offer } from '@core/models/offers.model'
@@ -54,6 +58,14 @@ import { ModalService } from '@shared/services/modal/modal.service';
     subscriptionOffersLoadedSuccess: false,
     subscriptionOffersLoadedError: null,
     subscriptionOffers: null,
+
+    isOfferCancelling: false,
+    offerCancelledSuccess: false,
+    offerCancelledError: null,
+
+    isSubscriptionCancelling: false,
+    subscriptionCancelledSuccess: false,
+    subscriptionCancelledError: null,
 
     isOfferCreating: false,
     offerCreatedSuccess: false,
@@ -213,6 +225,52 @@ export class AppState implements NgxsOnInit {
         });
       })
     );
+  }
+
+  @Action(CancelOffer)
+  cancelOffer(ctx: StateContext<AppStateModel>, action: CancelOffer) {
+    ctx.patchState({
+      isOfferCancelling: true,
+      offerCancelledSuccess: false,
+      offerCancelledError: null
+    });
+    return this.appService.cancelOffer(action.payload).pipe(
+      tap(() => {
+        ctx.patchState({
+          isOfferCancelling: false,
+          offerCancelledSuccess: true
+        })
+      }, (err) => {
+        ctx.patchState({
+          offerCancelledError: err,
+          isOfferCancelling: false,
+          offerCancelledSuccess: false,
+        });
+      })
+    )
+  }
+
+  @Action(CancelSubscription)
+  cancelSubscription(ctx: StateContext<AppStateModel>, action: CancelSubscription) {
+    ctx.patchState({
+      isSubscriptionCancelling: true,
+      subscriptionCancelledSuccess: false,
+      subscriptionCancelledError: null
+    });
+    return this.appService.cancelSubscription(action.payload).pipe(
+      tap(() => {
+        ctx.patchState({
+          isSubscriptionCancelling: false,
+          subscriptionCancelledSuccess: true
+        })
+      }, (err) => {
+        ctx.patchState({
+          subscriptionCancelledError: err,
+          isSubscriptionCancelling: false,
+          subscriptionCancelledSuccess: false,
+        });
+      })
+    )
   }
 
   @Action(CreateOffer)
