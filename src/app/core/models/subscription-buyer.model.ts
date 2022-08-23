@@ -1,8 +1,8 @@
 export interface SubscriptionBuyer {
   id: number;
   email: string;
-  firstName?: string;
-  lastName?: string;
+  first_name?: string;
+  last_name?: string;
   logoUrl?: string;
   logo: { id: number };
 }
