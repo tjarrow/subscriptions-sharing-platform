@@ -24,6 +24,7 @@ import { GetSubscriptionPrice } from './pipes/get-subscription-price.pipe';
 import { IsArrayPipe } from './pipes/is-array.pipe';
 import { NotificationBarComponent } from './components/notification-bar/notification-bar.component';
 import { SnakeCasePipe } from './pipes/snake-case.pipe';
+import { GetSinglePlanPricePipe } from './pipes/get-single-plan-price.pipe';
 
 @NgModule({
   exports: [
@@ -52,6 +53,7 @@ import { SnakeCasePipe } from './pipes/snake-case.pipe';
     SupportFormComponent,
     TextareaControlComponent,
     SnakeCasePipe,
+    GetSinglePlanPricePipe,
   ],
   imports: [
     CommonModule,
@@ -82,6 +84,7 @@ import { SnakeCasePipe } from './pipes/snake-case.pipe';
     SupportFormComponent,
     TextareaControlComponent,
     SnakeCasePipe,
+    GetSinglePlanPricePipe,
   ]
 })
 export class SharedModule {
