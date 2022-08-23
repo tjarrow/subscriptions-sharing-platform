@@ -1,9 +1,11 @@
-import {Component, Input, OnInit} from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ModalService } from "@shared/services/modal/modal.service";
 import { AppService } from "@shared/services/app/app.service";
 import { Router } from "@angular/router";
 import { Store } from "@ngxs/store";
-import { CancelOffer, CancelSubscription } from "@store/app/app.actions";
+import { CancelOffer, CancelSubscription } from "@store/app/subscriptions.actions";
+import { SubscriptionType } from "@core/models/subscription-type.model"
+import { Observable } from "rxjs";
 
 @Component({
   selector: 'app-cancel-subscription-modal',
@@ -13,7 +15,7 @@ import { CancelOffer, CancelSubscription } from "@store/app/app.actions";
 export class CancelSubscriptionModalComponent implements OnInit {
   public subscriptionId: number;
   public offerId: number;
-  public itemType: string;
+  public itemType: SubscriptionType;
 
   constructor(private modalService: ModalService,
               private appService: AppService,
@@ -26,12 +28,12 @@ export class CancelSubscriptionModalComponent implements OnInit {
     this.subscriptionId = this.modalService.cancelledItemId;
   }
 
-  confirmSubscriptionCancelling() {
+  confirmSubscriptionCancelling(): Observable<any> {
     this.modalService.closeModal();
     this.router.navigateByUrl('/my-subscriptions');
-    return this.itemType == "offer" ?
-      this.store.dispatch(new CancelOffer({ offerId: this.offerId}))
-      : this.store.dispatch(new CancelSubscription({ subscriptionId: this.subscriptionId}));
+    return this.itemType == 1 ?
+      this.store.dispatch(new CancelOffer({ offerId: this.offerId }))
+      : this.store.dispatch(new CancelSubscription({ subscriptionId: this.subscriptionId }));
   }
 
   handleCloseClick() {

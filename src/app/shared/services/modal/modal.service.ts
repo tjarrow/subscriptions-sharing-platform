@@ -5,6 +5,7 @@ import { Observable, Subject } from "rxjs";
 import { take } from "rxjs/operators";
 
 import { ModalPath } from "@core/modal/modal-routes.model";
+import { SubscriptionType } from "@core/models/subscription-type.model";
 
 @Injectable({
   providedIn: "root",
@@ -16,7 +17,7 @@ export class ModalService {
   private size: "sm" | "md" | "xl";
   private renderer: Renderer2;
 
-  public cancelledItemType: string;
+  public cancelledItemType: SubscriptionType;
   public cancelledItemId: number;
 
   private modalCloseEvent$: Subject<any | null> = null;
@@ -35,7 +36,7 @@ export class ModalService {
     return this.modalType;
   }
 
-  public getDataForCancelSubscriptionOrOffer(id: number, type: string) {
+  public getDataForCancelSubscriptionOrOffer(id: number, type: SubscriptionType) {
     this.cancelledItemType = type;
     this.cancelledItemId = id;
   }
