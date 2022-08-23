@@ -17,24 +17,18 @@ import {
   NotifyUser,
   HideNotification,
   HideAllNotifications,
-  ClearSubscriptions,
   GetPaymentHistory,
   ClearPaymentHistoryState,
   CancelPaymentIntent,
   GetPaymentSource,
   ChangePaymentSource,
   SaveOfferDetails,
-  CheckSavedOffer,
-  GetSubscriptions,
-  GetSubscriptionOffers,
-  CancelOffer,
-  CancelSubscription
+  CheckSavedOffer
 } from './app.actions';
 import { TokenExpired } from '../auth/auth.actions';
 import { Service } from '@core/models/service.model';
 import { Offer } from '@core/models/offers.model'
 import { ServiceDto, OffersDto, PaymentHistoryDto } from './app.dto';
-import { SubscriptionDto, SharedOfferDto, SubscribedOfferDto, SubscriptionPlanDto, SubscriptionSlotDto } from './subscription.dto';
 import { AppService } from '@shared/services/app/app.service';
 import { of, iif } from "rxjs";
 import { CardBrand, CardBrandFileName } from '@core/models/payment-history-item.model';
@@ -48,24 +42,6 @@ import { ModalService } from '@shared/services/modal/modal.service';
     servicesLoadedSuccess: false,
     servicesLoadedError: null,
     services: null,
-
-    isSubscriptionsLoading: false,
-    subscriptionsLoadedSuccess: false,
-    subscriptionsLoadedError: null,
-    subscriptions: null,
-
-    isSubscriptionOffersLoading: false,
-    subscriptionOffersLoadedSuccess: false,
-    subscriptionOffersLoadedError: null,
-    subscriptionOffers: null,
-
-    isOfferCancelling: false,
-    offerCancelledSuccess: false,
-    offerCancelledError: null,
-
-    isSubscriptionCancelling: false,
-    subscriptionCancelledSuccess: false,
-    subscriptionCancelledError: null,
 
     isOfferCreating: false,
     offerCreatedSuccess: false,
@@ -103,83 +79,6 @@ export class AppState implements NgxsOnInit {
 
   ngxsOnInit(ctx: StateContext<AppStateModel>) {
 
-  }
-
-  @Action(GetSubscriptions)
-  getSubscriptions(ctx: StateContext<AppStateModel>) {
-    const subscriptions = ctx.getState().subscriptions;
-    if (subscriptions) return;
-    ctx.patchState({
-      isSubscriptionsLoading: true,
-      subscriptionsLoadedSuccess: false,
-      subscriptionsLoadedError: null,
-    });
-    return this.appService.getOffersAndSubscriptions().pipe(
-      tap((result: SubscriptionDto) => {
-        const newSubscriptions = result.subscriptions.map(subscription => (
-          {
-            id: subscription.id,
-            slot: subscription.slot
-          }
-        ));
-        const newSubscriptionOffers = result.offers.map(offer => (
-          {
-            id: offer.id,
-            slotsCount: offer.slotsCount,
-            freeSlotsCount: offer.freeSlotsCount,
-            plan: offer.plan,
-            slots: offer.slots,
-            status: offer.status
-          }
-        ));
-        ctx.patchState({
-          subscriptions: newSubscriptions,
-          subscriptionOffers: newSubscriptionOffers,
-          isSubscriptionsLoading: false,
-          subscriptionsLoadedSuccess: true,
-        });
-      }, (err) => {
-        ctx.patchState({
-          subscriptionsLoadedError: err,
-          isSubscriptionsLoading: false,
-        });
-      })
-    )
-  }
-
-  @Action(GetSubscriptionOffers)
-  GetSubscriptionOffers(ctx: StateContext<AppStateModel>) {
-    const offers = ctx.getState().offers;
-    if (offers) return;
-    ctx.patchState({
-      isSubscriptionOffersLoading: true,
-      subscriptionOffersLoadedSuccess: false,
-      subscriptionOffersLoadedError: null,
-    });
-    return this.appService.getOffersAndSubscriptions().pipe(
-      tap((result: SubscriptionDto) => {
-        const newSubscriptionOffers = result.offers.map(offer => (
-          {
-            id: offer.id,
-            slotsCount: offer.slotsCount,
-            freeSlotsCount: offer.freeSlotsCount,
-            plan: offer.plan,
-            slots: offer.slots,
-            status: offer.status
-          }
-        ));
-        ctx.patchState({
-          subscriptionOffers: newSubscriptionOffers,
-          isSubscriptionOffersLoading: false,
-          subscriptionOffersLoadedSuccess: true,
-        });
-      }, (err) => {
-        ctx.patchState({
-          subscriptionsLoadedError: err,
-          isSubscriptionsLoading: false,
-        });
-      })
-    )
   }
 
   @Action(GetServices)
@@ -225,52 +124,6 @@ export class AppState implements NgxsOnInit {
         });
       })
     );
-  }
-
-  @Action(CancelOffer)
-  cancelOffer(ctx: StateContext<AppStateModel>, action: CancelOffer) {
-    ctx.patchState({
-      isOfferCancelling: true,
-      offerCancelledSuccess: false,
-      offerCancelledError: null
-    });
-    return this.appService.cancelOffer(action.payload).pipe(
-      tap(() => {
-        ctx.patchState({
-          isOfferCancelling: false,
-          offerCancelledSuccess: true
-        })
-      }, (err) => {
-        ctx.patchState({
-          offerCancelledError: err,
-          isOfferCancelling: false,
-          offerCancelledSuccess: false,
-        });
-      })
-    )
-  }
-
-  @Action(CancelSubscription)
-  cancelSubscription(ctx: StateContext<AppStateModel>, action: CancelSubscription) {
-    ctx.patchState({
-      isSubscriptionCancelling: true,
-      subscriptionCancelledSuccess: false,
-      subscriptionCancelledError: null
-    });
-    return this.appService.cancelSubscription(action.payload).pipe(
-      tap(() => {
-        ctx.patchState({
-          isSubscriptionCancelling: false,
-          subscriptionCancelledSuccess: true
-        })
-      }, (err) => {
-        ctx.patchState({
-          subscriptionCancelledError: err,
-          isSubscriptionCancelling: false,
-          subscriptionCancelledSuccess: false,
-        });
-      })
-    )
   }
 
   @Action(CreateOffer)

@@ -2,32 +2,12 @@ import { Service } from '@core/models/service.model';
 import { Offer } from '@core/models/offers.model';
 import { Notification } from '@core/models/notification.model';
 import { PaymentHistoryItem } from '@core/models/payment-history-item.model';
-import { Subscription } from "@core/models/subscription.model";
-import { SubscriptionOffer } from "@core/models/subscription-offer.model";
 
 export interface AppStateModel {
   isServicesLoading: boolean;
   servicesLoadedSuccess: boolean;
   servicesLoadedError: any;
   services: Service[] | null;
-
-  isSubscriptionsLoading: boolean;
-  subscriptionsLoadedSuccess: boolean;
-  subscriptionsLoadedError: any;
-  subscriptions: Subscription[] | null;
-
-  isSubscriptionOffersLoading: boolean;
-  subscriptionOffersLoadedSuccess: boolean;
-  subscriptionOffersLoadedError: any;
-  subscriptionOffers: SubscriptionOffer[] | null;
-
-  isOfferCancelling: boolean;
-  offerCancelledSuccess: boolean;
-  offerCancelledError: any;
-
-  isSubscriptionCancelling: boolean;
-  subscriptionCancelledSuccess: boolean;
-  subscriptionCancelledError: any;
 
   isOfferCreating: boolean;
   offerCreatedSuccess: boolean;
@@ -61,27 +41,9 @@ export class GetServices {
   static readonly type = '[App] GetServices';
 }
 
-export class GetSubscriptions {
-  static readonly type = '[App] GetSubscriptions';
-}
-
-export class GetSubscriptionOffers {
-  static readonly type = '[App] GetSubscriptionOffers';
-}
-
 export class CreateOffer {
   static readonly type = '[App] CreateOffer';
   constructor(public payload: { plan: { id: number }, slotsCount: number }) { }
-}
-
-export class CancelOffer {
-  static readonly type = '[App] CancelOffer';
-  constructor(public payload: { offerId: number }) { }
-}
-
-export class CancelSubscription {
-  static readonly type = '[App] CancelSubscription';
-  constructor(public payload: { subscriptionId: number }) { }
 }
 
 export class ClearOfferCreationState {

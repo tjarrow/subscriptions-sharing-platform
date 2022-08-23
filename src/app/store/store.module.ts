@@ -4,6 +4,7 @@ import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
 import { AppState } from './app/app.state';
+import { SubscriptionState } from './app/subscription.state';
 import { AuthState } from './auth/auth.state';
 import { environment } from 'src/environments/environment';
 
@@ -11,7 +12,8 @@ import { environment } from 'src/environments/environment';
   imports: [
     NgxsModule.forRoot([
       AppState,
-      AuthState
+      AuthState,
+      SubscriptionState
     ]),
     NgxsStoragePluginModule.forRoot({
       key: [
