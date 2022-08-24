@@ -25,10 +25,11 @@
             && mySubscriptionsService.currentSubscriptionIndex === subscriptionOfferIndex && slot.buyer" class="subscription-offer-card__subscriber-name-prompt">
               {{mySubscriptionsService.getSubscriberName(slot)}}
             </span>
-          <img (mouseover)="mySubscriptionsService.getCurrentSubscriptionAndSlotIndices(subscriptionOfferSlotIndex, subscriptionOfferIndex)"
+          <div (mouseover)="mySubscriptionsService.getCurrentSubscriptionAndSlotIndices(subscriptionOfferSlotIndex, subscriptionOfferIndex)"
                (mouseleave)="mySubscriptionsService.currentSubscriptionIndex = null"
-               src="{{mySubscriptionsService.getSubscriberImg(slot)}}"
+               [ngStyle]="{'background-image': 'url(mySubscriptionsService.getSubscriberImg(slot))'}"
                class="subscription-offer-card__subscriber-img">
+          </div>
         </div>
         <span class="subscription-offer-card__current-subs-num">{{mySubscriptionsService.displayCurrentNumberOfSubscribers(subscriptionOffer.slots)}}</span>
         <span class="subscription-offer-card__total-subs-num">/{{subscriptionOffer.slots.length}}</span>
