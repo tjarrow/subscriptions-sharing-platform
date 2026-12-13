@@ -7,6 +7,17 @@
 # Only exists if Bazel was run
 /bazel-out
 
+# Angular and tool caches
+.angular/
+.cache/
+*.tsbuildinfo
+
+# temp files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
 # dependencies
 /node_modules
 
