@@ -3,6 +3,7 @@ import { AbstractControl } from '@angular/forms';
 
 
 @Component({
+  standalone: false,
   selector: 'app-create-password-control',
   templateUrl: './create-password-control.component.html',
   styleUrls: ['../input-control/input-control.component.scss', '../password-control/password-control.component.scss', './create-password-control.component.scss']

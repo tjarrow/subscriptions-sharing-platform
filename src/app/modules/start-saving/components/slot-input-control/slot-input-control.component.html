@@ -6,7 +6,6 @@
   <p class="counter subscription-card__counter-top" [ngClass]="{'subscription-card__counter-top--market': !!owner}">
     <span class="counter__number">{{ quantity }}</span>
     <span class="counter__separator">/</span>
-    <!-- freeSlotsCount -->
     <span class="counter__total counter__total--big-card">{{ maxSlotsQuant }}<span
         *ngIf="owner" class="counter__total-words counter__total-words--small">slots<br>left</span></span>
   </p>

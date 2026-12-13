@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ModalService } from "@shared/services/modal/modal.service";
 
 @Component({
+  standalone: false,
   selector: 'app-successfully-changed-modal',
   templateUrl: './successfully-changed-modal.component.html',
   styleUrls: ['./successfully-changed-modal.component.scss']

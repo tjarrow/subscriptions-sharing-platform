@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Photo menu
   const showPhotoMenuButton = document.querySelector('.js-show-photo-menu');
   if (showPhotoMenuButton) {
     const photoMenu = document.querySelector('.menu--user-photo');
@@ -14,7 +13,6 @@ document.addEventListener('DOMContentLoaded', function () {
     })
   }
 
-  // Page slider
   var slider = document.querySelector('.page-slider');
   var tabs = document.querySelectorAll('*[data-row]');
   var currentSlide = 1;

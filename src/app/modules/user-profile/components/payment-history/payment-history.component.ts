@@ -6,6 +6,7 @@ import { PaymentHistoryItem } from '@core/models/payment-history-item.model';
 import { AppGetterState } from '@store/app/app-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-payment-history',
   templateUrl: './payment-history.component.html',
   styleUrls: ['./payment-history.component.scss']

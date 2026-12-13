@@ -31,7 +31,7 @@
 
   &--error {}
 
-  &__icon-box { // .notification-bar__icon-box
+  &__icon-box {
     width: 60px;
     flex: none;
     display: flex;
@@ -50,14 +50,14 @@
     }
   }
 
-  &__icon { // .notification-bar__icon
+  &__icon {
     width: 30px;
     height: 30px;
     flex: none;
     color: #fff;
   }
 
-  &__body { // .notification-bar__body
+  &__body {
     border: 2px solid rgba($color-green, .66);
     border-left: 0;
     border-radius: 0 12px 12px 0;
@@ -84,14 +84,14 @@
     }
   }
 
-  &__message { // .notification-bar__message
+  &__message {
     color: $main-text-color;
     font-size: 16px;
     font-weight: 500;
     flex-grow: 1;
   }
 
-  &__control-box { // .notification-bar__control-box
+  &__control-box {
     padding-left: 6px;
     display: flex;
     flex-direction: row;
@@ -115,7 +115,7 @@
     }
   }
 
-  &__control { // .notification-bar__control
+  &__control {
     border: 0;
     background-color: rgba(#fff, 0);
     color: $color-blue;

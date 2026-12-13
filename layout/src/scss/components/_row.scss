@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   margin: 0 -14px;
 
-  &--hero { // .row--hero
+  &--hero {
     flex-direction: column-reverse;
 
     @include respond-to(md) {
@@ -12,7 +12,7 @@
     }
   }
 
-  &--advantages { // .row--advantages
+  &--advantages {
     flex-direction: column;
     align-items: center;
     padding: 0 25px;
@@ -23,16 +23,16 @@
     }
   }
 
-  &--form { // .row--form
+  &--form {
     margin: 0 -10px;
   }
 
-  &--market { // .row--market
+  &--market {
     justify-content: center;
     margin: 0 -15px;
   }
 
-  &--market2 { // .row--market2
+  &--market2 {
     justify-content: center;
     margin: 0 -10px;
 
@@ -45,7 +45,7 @@
     }
   }
 
-  &--market3 { // .row--market3
+  &--market3 {
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -57,11 +57,11 @@
     }
   }
 
-  &--market4 { // .row--market4
+  &--market4 {
     justify-content: center;
   }
 
-  &--market5 { // .row--market5
+  &--market5 {
     justify-content: center;
     margin: 0 -12px;
 
@@ -74,7 +74,7 @@
     }
   }
 
-  &--market6 { // .row--market6
+  &--market6 {
     flex-direction: column;
     align-items: center;
 
@@ -99,11 +99,11 @@
     }
   }
 
-  &--market8 { // .row--market8
+  &--market8 {
     justify-content: center;
   }
 
-  &--subscribtions { // .row--subscribtions
+  &--subscribtions {
     flex-direction: column;
     align-items: center;
     margin: 0 -10px;
@@ -126,7 +126,7 @@
     }
   }
 
-  &--user-card { // .row--user-card
+  &--user-card {
     flex-direction: column-reverse;
 
     @include respond-to(md) {

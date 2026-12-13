@@ -2,6 +2,7 @@ import { Component, OnInit, Input, ChangeDetectionStrategy, ElementRef, isDevMod
 import { SvgIconService } from "../../services/svg-icon/svg-icon.service";
 
 @Component({
+  standalone: false,
   selector: 'svg-icon',
   template: '',
   styleUrls: ['./svg-icon.component.scss'],

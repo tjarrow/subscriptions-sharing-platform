@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
 
-  &--hero { // .section--hero
+  &--hero {
     padding-top: 138px;
     padding-bottom: 51px;
 
@@ -11,7 +11,7 @@
     }
   }
 
-  &--subscription { // .section--subscription
+  &--subscription {
     z-index: 5;
     padding-top: 100px;
     min-height: 590px;
@@ -21,7 +21,7 @@
     justify-content: center;
   }
 
-  &--advantages { // .section--advantages
+  &--advantages {
     margin-top: -90px;
     padding-top: 237px;
     padding-bottom: 100px;
@@ -53,7 +53,7 @@
     }
   }
 
-  &--ellipse { // .section--ellipse
+  &--ellipse {
     margin-top: -150px;
     padding-top: 159px;
     padding-bottom: 68px;
@@ -87,7 +87,7 @@
     }
   }
 
-  &--ellipse-with-image { // .section--ellipse-with-image
+  &--ellipse-with-image {
     position: relative;
     margin-top: 0;
     padding-top: 190px;
@@ -106,12 +106,12 @@
     }
   }
 
-  &--faq { // .section--faq
+  &--faq {
     padding-top: 37px;
     padding-bottom: 124px;
   }
 
-  &--market { // .section--market
+  &--market {
     padding-top: 38px;
     padding-bottom: 0;
     position: relative;
@@ -123,7 +123,7 @@
     }
   }
 
-  &--market1 { // .section--market1
+  &--market1 {
     padding-top: 34px;
     padding-bottom: 0;
 
@@ -133,7 +133,7 @@
     }
   }
 
-  &--profile { // .section--profile
+  &--profile {
     padding-top: 34px;
     padding-bottom: 0;
 
@@ -143,12 +143,12 @@
     }
   }
 
-  &--terms { // .section--terms
+  &--terms {
     padding-top: 60px;
     padding-bottom: 130px;
   }
 
-  &__header { // .section__header
+  &__header {
     margin-bottom: 51px;
     font-size: 28px;
     font-weight: 600;
@@ -194,7 +194,7 @@
     }
   }
 
-  &__description { // .section__description
+  &__description {
     margin-bottom: 36px;
     font-size: 16px;
     line-height: 1.35;
@@ -231,7 +231,7 @@
     }
   }
 
-  &__wrapper { // .section__wrapper
+  &__wrapper {
     &--market {
       position: relative;
       margin-bottom: 35px;
@@ -265,7 +265,7 @@
     }
   }
 
-  &__image { // .section__image
+  &__image {
     max-width: 100%;
 
     .section--market6 & {

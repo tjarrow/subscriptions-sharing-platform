@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserRole } from '@core/models/user-role.model';
 
 @Component({
+  standalone: false,
   selector: 'app-role-selection',
   templateUrl: './role-selection.component.html',
   styleUrls: ['./role-selection.component.scss'],

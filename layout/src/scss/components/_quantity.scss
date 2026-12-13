@@ -3,7 +3,7 @@
   justify-content: center;
   align-items: center;
 
-  &__button { // .quantity__button
+  &__button {
     flex-shrink: 0;
     width: 41px;
     height: 41px;
@@ -22,7 +22,7 @@
     }
   }
 
-  &__input { // .quantity__input
+  &__input {
     display: block;
     flex-shrink: 0;
     width: 84px;

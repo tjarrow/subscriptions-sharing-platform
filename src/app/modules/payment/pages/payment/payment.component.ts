@@ -7,6 +7,7 @@ import { environment } from 'src/environments/environment';
 declare var Stripe;
 
 @Component({
+  standalone: false,
   selector: 'app-payment',
   templateUrl: './payment.component.html',
   styleUrls: ['./payment.component.scss']

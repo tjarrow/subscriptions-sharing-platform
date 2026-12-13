@@ -7,6 +7,7 @@ import { ShowSupportForm } from '@store/app/app.actions';
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-footer',
   templateUrl: './app-footer.component.html',
   styleUrls: ['./app-footer.component.scss']

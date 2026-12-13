@@ -1,17 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Open/close menu
   const toggle = document.querySelector('.menu__toggle');
   const mobileMenu = document.querySelector('.mobile-menu');
 
   if (toggle) {
     toggle.addEventListener('click', () => {
-      // Show user menu
       if (window.innerWidth >= 992) {
         document.querySelector('.user-menu').classList.toggle('user-menu--opened');
         document.querySelector('.user-menu .menu').classList.toggle('menu--user-menu-opened');
       }
-      // Show mobile menu
       else {
         mobileMenu.classList.add('mobile-menu--opening');
 

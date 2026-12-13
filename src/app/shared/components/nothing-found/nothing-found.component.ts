@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-nothing-found',
   templateUrl: './nothing-found.component.html',
   styleUrls: ['./nothing-found.component.scss']

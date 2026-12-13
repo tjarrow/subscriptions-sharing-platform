@@ -9,35 +9,35 @@
   text-align: center;
   text-decoration: none;
 
-  &__counter { // .plan-card__counter
+  &__counter {
     position: absolute;
     top: 16px;
     right: 3px;
   }
 
-  &__user-photo { // .plan-card__user-photo
+  &__user-photo {
     width: 54px;
     height: 54px;
     margin-bottom: 11px;
     border-radius: 50%;
   }
 
-  &__user-name { // .plan-card__user-name
+  &__user-name {
     margin-bottom: 9px;
     font-size: 18px;
     font-weight: 600;
     color: #4A5054;
   }
 
-  &__logo-wrapper { // .plan-card__logo-wrapper
+  &__logo-wrapper {
     margin-bottom: 9px;
   }
 
-  &__logo { // .plan-card__logo
+  &__logo {
     max-width: 100%;
   }
 
-  &__plan-type { // .plan-card__plan-type
+  &__plan-type {
     margin-bottom: 20px;
     font-size: 16px;
     font-weight: 800;

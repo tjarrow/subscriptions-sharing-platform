@@ -3,6 +3,7 @@ import { Service, ServiceName } from '@core/models/service.model'
 import { environment } from 'src/environments/environment';
 
 @Component({
+  standalone: false,
   selector: 'app-subscription-card',
   templateUrl: './subscription-card.component.html',
   styleUrls: ['./subscription-card.component.scss']

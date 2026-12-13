@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
-import jwt_decode from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 import { userDto } from "@store/auth/auth.dto";
 
 @Injectable({ providedIn: 'root' })
@@ -55,7 +55,7 @@ export class AuthService {
   }
 
   public decode(token: string): { email: string, userId: string, isEmailConfirmed: boolean } {
-    const data = jwt_decode(token);
+    const data = jwtDecode<Record<string, string>>(token);
 
     return {
       email: data['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'],
@@ -65,7 +65,7 @@ export class AuthService {
   }
 
   public decodeFull(token: string) : userDto {
-    const data = jwt_decode<userDto>(token);
+    const data = jwtDecode<userDto>(token);
 
     return data;
   }

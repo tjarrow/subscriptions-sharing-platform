@@ -8,7 +8,7 @@
     margin-bottom: 0;
   }
 
-	&__elem { // .social-menu__elem
+	&__elem {
 		padding: 0 15px;
 
     @include respond-to(md) {
@@ -16,7 +16,7 @@
     }
 	}
 
-	&__link { // .social-menu__link
+	&__link {
 		display: flex;
     align-items: center;
     justify-content: center;

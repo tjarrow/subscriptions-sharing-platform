@@ -11,6 +11,7 @@ import { environment } from 'src/environments/environment';
 import { AppGetterState } from '@store/app/app-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-service-selection',
   templateUrl: './service-selection.component.html',
   styleUrls: ['./service-selection.component.scss'],
@@ -76,7 +77,7 @@ export class ServiceSelectionComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 

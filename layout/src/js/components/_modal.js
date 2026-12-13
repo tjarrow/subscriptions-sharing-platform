@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-  // Open modal window
   const modalLinks = document.querySelectorAll('[data-modal]');
   modalLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
@@ -32,7 +31,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   })
 
-  // Close modal window
   function closeModal() {
     const modal = document.querySelector('.modal--shown');
     if (modal) {
@@ -55,7 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
     button.addEventListener('click', closeModal);
   })
 
-  // Close on backdrop click
   const modalList = document.querySelectorAll('.modal');
   if (modalList) {
     modalList.forEach((modal) => {

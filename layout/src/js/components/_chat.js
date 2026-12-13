@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('scroll', throttle(chatPosition, 100));
 
-  // Show success message
   document.querySelector('.modal--chat form').addEventListener('submit', (e)=>{
     e.preventDefault();
     document.querySelector('.modal--chat').classList.remove('modal--show', 'modal--shown');

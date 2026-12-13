@@ -7,6 +7,7 @@ import { takeUntil } from 'rxjs/operators';
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-delete-profile-image',
   templateUrl: './delete-profile-image.component.html',
   styleUrls: ['./delete-profile-image.component.scss']
@@ -30,7 +31,7 @@ export class DeleteProfileImageComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
     this.store.dispatch(new ClearAvatarState());
   }

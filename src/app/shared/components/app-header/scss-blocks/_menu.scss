@@ -1,5 +1,5 @@
 .menu {
-  &--user-menu { // .menu--user-menu
+  &--user-menu {
     position: absolute;
     display: block;
     top: 100%;
@@ -24,26 +24,26 @@
     }
   }
 
-  &--mobile-menu { // .menu--mobile-menu
+  &--mobile-menu {
     margin-bottom: 45px;
   }
 
-  &--user-menu-opened { // .menu--user-menu-opened
+  &--user-menu-opened {
     opacity: 1;
     transform: perspective(600px) rotateX(0);
     pointer-events: all;
   }
 
-  &__list { // .menu__list
+  &__list {
     list-style-type: none;
     margin: 0;
     padding: 0;
   }
 
-  &__item { // .menu__item
+  &__item {
   }
 
-  &__icon { // .menu__icon
+  &__icon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -57,7 +57,7 @@
     }
   }
 
-  &__link { // .menu__link
+  &__link {
     display: flex;
     align-items: center;
     padding: 10px 17px;
@@ -72,7 +72,7 @@
       color: #065184;
     }
 
-    &--active { // .menu__link--active
+    &--active {
       background-color: #e7f5f8;
       color: #065184;
       pointer-events: none;

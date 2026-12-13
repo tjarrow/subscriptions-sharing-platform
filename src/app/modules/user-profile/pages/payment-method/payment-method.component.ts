@@ -11,6 +11,7 @@ import { environment } from 'src/environments/environment';
 declare var Stripe;
 
 @Component({
+  standalone: false,
   selector: 'app-payment-method',
   templateUrl: './payment-method.component.html',
   styleUrls: ['./payment-method.component.scss']
@@ -50,7 +51,7 @@ export class PaymentMethodComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this._alive$.next();
+    this._alive$.next(undefined);
     this._alive$.complete();
   }
 }

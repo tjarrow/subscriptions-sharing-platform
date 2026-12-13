@@ -10,6 +10,7 @@ import { shareitEmailValidator } from '@shared/validators/shareit-email.validato
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-edit-user-details',
   templateUrl: './edit-user-details.component.html',
   styleUrls: ['./edit-user-details.component.scss']
@@ -44,7 +45,7 @@ export class EditUserDetailsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
     this.store.dispatch(new ClearSaveUserInfo());
   }

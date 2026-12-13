@@ -19,6 +19,7 @@ import { AppGetterState } from '@store/app/app-getter.state';
 declare var Stripe;
 
 @Component({
+  standalone: false,
   selector: 'app-slot-selection',
   templateUrl: './slot-selection.component.html',
   styleUrls: ['./slot-selection.component.scss'],
@@ -162,7 +163,7 @@ export class SlotSelectionComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
     this.store.dispatch(new ClearSubscriptionCreationState());
   }

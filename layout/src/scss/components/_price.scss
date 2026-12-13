@@ -2,18 +2,18 @@
   font-size: 56px;
   font-weight: 600;
 
-  &--small { // .price--small
+  &--small {
     font-size: 34px;
     letter-spacing: -0.02em;
   }
 
-  &__wrapper { // .price__wrapper
+  &__wrapper {
     display: flex;
     justify-content: center;
     margin-bottom: 0;
   }
 
-  &__title { // .price__title
+  &__title {
     display: block;
     margin-bottom: 0;
     font-size: 20px;
@@ -28,7 +28,7 @@
     }
   }
 
-  &__small { // .price__small
+  &__small {
     font-size: 26px;
     line-height: 36px;
     color: #868a8d;
@@ -60,7 +60,7 @@
     }
   }
 
-  &__dollar { // .price__dollar
+  &__dollar {
     color: $color-black;
   }
 }

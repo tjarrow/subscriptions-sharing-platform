@@ -10,6 +10,7 @@ import { takeUntil } from 'rxjs/operators';
 import { environment } from "src/environments/environment";
 
 @Component({
+  standalone: false,
   selector: 'app-slot-input-control',
   templateUrl: './slot-input-control.component.html',
   styleUrls: ['./slot-input-control.component.scss']
@@ -66,7 +67,7 @@ export class SlotInputControlComponent implements OnInit, AfterViewInit, OnDestr
   }
 
   ngOnDestroy() {
-    this._alive$.next();
+    this._alive$.next(undefined);
     this._alive$.complete();
   }
 

@@ -9,6 +9,7 @@ import { shareitEmailValidator } from '@shared/validators/shareit-email.validato
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-forgot-password-modal',
   templateUrl: './forgot-password-modal.component.html',
   styleUrls: ['./forgot-password-modal.component.scss']

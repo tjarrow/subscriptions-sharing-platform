@@ -17,6 +17,7 @@ import { DOCUMENT } from '@angular/common';
 import { ModalService } from "../../services/modal/modal.service";
 
 @Component({
+  standalone: false,
   // tslint:disable-next-line: component-selector
   selector: "app-modal",
   templateUrl: "./modal.component.html",
@@ -84,7 +85,7 @@ export class ModalComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 

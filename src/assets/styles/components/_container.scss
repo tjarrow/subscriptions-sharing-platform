@@ -10,7 +10,7 @@
     padding-right: 60px;
   }
 
-  &--header { // .container--header
+  &--header {
     display: flex;
     align-items: center;
     height: 100%;
@@ -21,7 +21,7 @@
     }
   }
 
-  &--copyright { // .container--copyright
+  &--copyright {
     display: flex;
     flex-direction: column-reverse;
     justify-content: space-between;

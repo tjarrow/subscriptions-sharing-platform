@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, Input, ViewChild, ElementRef } from '
 import { AbstractControl } from '@angular/forms';
 
 @Component({
+  standalone: false,
   selector: 'app-textarea-control',
   templateUrl: './textarea-control.component.html',
   styleUrls: ['./textarea-control.component.scss']

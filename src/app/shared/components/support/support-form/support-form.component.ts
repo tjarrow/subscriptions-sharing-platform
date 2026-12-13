@@ -5,13 +5,14 @@ import { Observable, Subject } from 'rxjs';
 import { UserInfo } from '@shared/models/user-info.model';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { take, takeUntil } from 'rxjs/operators';
-import { ReCaptchaV3Service } from 'ng-recaptcha';
+import { ReCaptchaV3Service } from 'ng-recaptcha-2';
 import { DOCUMENT } from '@angular/common';
 import { shareitEmailValidator } from '@shared/validators/shareit-email.validator';
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 import { AppGetterState } from '@store/app/app-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-support-form',
   templateUrl: './support-form.component.html',
   styleUrls: ['./support-form.component.scss']
@@ -45,7 +46,7 @@ export class SupportFormComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
     this.store.dispatch(new ClearGettingSupportState());
   }

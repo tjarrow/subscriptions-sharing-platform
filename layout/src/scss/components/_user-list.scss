@@ -1,7 +1,7 @@
 .user-list {
   margin-bottom: 33px;
 
-  &__title { // .user-list__title
+  &__title {
     margin-bottom: 5px;
     font-size: 20px;
     font-weight: 600;
@@ -10,14 +10,14 @@
     text-align: center;
   }
 
-  &__wrapper { // .user-list_wrapper
+  &__wrapper {
     display: flex;
     padding-left: 22px;
     justify-content: center;
     align-items: center;
   }
 
-  &__item { // .user-list__item
+  &__item {
     position: relative;
     margin-left: -22px;
     width: 54px;
@@ -46,20 +46,20 @@
       transform: scale(1);
     }
 
-    &--online { // .user-list--online
+    &--online {
       &::before {
         content: '';
       }
     }
   }
 
-  &__photo { // .user-list__photo
+  &__photo {
     width: 48px;
     height: 48px;
     border-radius: 50%;
   }
 
-  &__tooltip { // .user-list__tooltip
+  &__tooltip {
     position: absolute;
     top: 0;
     left: 50%;

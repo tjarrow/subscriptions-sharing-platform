@@ -8,6 +8,7 @@ import { Select } from '@ngxs/store';
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-user-profile',
   templateUrl: './user-profile.component.html',
   styleUrls: ['./user-profile.component.scss']
@@ -43,7 +44,7 @@ export class UserProfileComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 

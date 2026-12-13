@@ -8,6 +8,7 @@ import { Logout } from '@store/auth/auth.actions';
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
@@ -22,7 +23,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   constructor(private router: Router,
               private store: Store,
-              @Inject(DOCUMENT) private document: Document,
+              @Inject(DOCUMENT) private document: Document, // for server-side rendering
               private window: Window,
               private renderer: Renderer2) {
   }
@@ -55,7 +56,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 

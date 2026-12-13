@@ -16,7 +16,7 @@ import { environment } from 'src/environments/environment';
       SubscriptionState
     ]),
     NgxsStoragePluginModule.forRoot({
-      key: [
+      keys: [
         'auth.token',
         'auth.id',
         'auth.email',

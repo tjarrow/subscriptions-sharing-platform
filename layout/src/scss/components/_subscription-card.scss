@@ -15,7 +15,7 @@
   text-align: center;
   user-select: none;
 
-  &__counter-top { // .subscription-card__counter-top
+  &__counter-top {
     position: absolute;
     top: 14px;
     right: 6px;
@@ -30,7 +30,7 @@
     }
   }
 
-  &__logo-wrapper { // .subscription-card__logo-wrapper
+  &__logo-wrapper {
     height: 79px;
     margin-bottom: 18px;
 
@@ -51,7 +51,7 @@
     }
   }
 
-  &__logo { // .subscription-card__logo
+  &__logo {
     width: 100%;
       max-width: 215px;
     max-height: 100%;
@@ -69,7 +69,7 @@
     }
   }
 
-  &__type { // .subscription-card__type
+  &__type {
     margin-bottom: 12px;
     font-size: 16px;
     font-weight: 700;
@@ -87,7 +87,7 @@
     }
   }
 
-  &__description { // .subscription-card__description
+  &__description {
     margin-bottom: 40px;
     font-size: 18px;
     line-height: 22px;
@@ -105,7 +105,7 @@
     }
   }
 
-  &__tab-box { // .subscription-card__tab-box
+  &__tab-box {
     display: flex;
     justify-content: space-between;
     width: 100%;
@@ -115,7 +115,7 @@
     border-radius: 20px;
   }
 
-  &__tab{ // .subscription-card__tab
+  &__tab{
     min-width: 126px;
     padding: 12px;
     border-width: 0;
@@ -128,14 +128,14 @@
     text-align: center;
     transition: background-color 0.2s, color 0.2s;
 
-    &--active { // .subscription-card__tab--active
+    &--active {
       background-color: #fff;
       box-shadow: 0 1px 6px rgba(#000, .09);
       color: $color-black;
     }
   }
 
-  &__text { // .subscription-card__text
+  &__text {
     margin-bottom: 8px;
     font-size: 20px;
     font-weight: 600;
@@ -144,11 +144,11 @@
     text-align: center;
   }
 
-  &__quantity { // .subscription-card__quantity
+  &__quantity {
     margin-bottom: 31px;
   }
 
-  &__price { // .subscription-card__price
+  &__price {
     margin-bottom: 31px;
 
     .subscription-card--type2 & {
@@ -168,15 +168,15 @@
     }
   }
 
-  &__content { // .subscription-card__content
+  &__content {
     display: none;
 
-    &--active { // .subscription-card__active
+    &--active {
       display: block;
     }
   }
 
-  &__owner { // .subscription-card__owner
+  &__owner {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -186,18 +186,18 @@
     color: #5D6367;
   }
 
-  &__owner-photo { // .subscription-card__owner-photo
+  &__owner-photo {
     width: 24px;
     height: 24px;
     margin-right: 8px;
     border-radius: 50%;
   }
 
-  &__checkbox { // .subscription-card__checkbox
+  &__checkbox {
     margin-bottom: 28px;
   }
 
-  &__label { // .subscription-card__label
+  &__label {
     position: absolute;
     top: 16px;
     left: -8px;

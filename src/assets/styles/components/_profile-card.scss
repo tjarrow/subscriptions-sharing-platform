@@ -7,7 +7,7 @@
   box-shadow: 0px 2px 20px rgba(0, 0, 0, 0.02);
   border-radius: 10px;
 
-  &--user { // .profile-card--user
+  &--user {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -17,7 +17,7 @@
     text-align: center;
   }
 
-  &--change-password { // .profile-card--change-password
+  &--change-password {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -28,17 +28,17 @@
     }
   }
 
-  &--payment-history { // .profile-card--payment-history
+  &--payment-history {
     padding-top: 40px;
     padding-bottom: 5px;
   }
 
-  &--payment-method-add { // .profile-card--payment-method-add
+  &--payment-method-add {
     padding-top: 43px;
     padding-bottom: 30px;
   }
 
-  &__header { // .profile-card__header
+  &__header {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -59,7 +59,7 @@
     }
   }
 
-  &__photo-wrapper { // .profile-card__photo-wrapper
+  &__photo-wrapper {
     position: relative;
     margin-top: -71px;
     margin-bottom: 17px;
@@ -72,7 +72,7 @@
     }
   }
 
-  &__text { // .profile-card__text
+  &__text {
     margin-bottom: 26px;
     font-size: 14px;
     font-weight: 500;
@@ -85,7 +85,7 @@
     }
   }
 
-  &__photo { // .profile-card__photo
+  &__photo {
     display: inline-flex;
     width: 142px;
     height: 142px;
@@ -97,7 +97,7 @@
     }
   }
 
-  &__photo-button { // .profile-card__photo-button
+  &__photo-button {
     position: absolute;
     top: 0;
     left: 50%;
@@ -129,20 +129,20 @@
     }
   }
 
-  &__name { // .profile-card__name
+  &__name {
     margin-bottom: 14px;
     font-size: 28px;
     font-weight: 500;
   }
 
-  &__email { // .profile-card__email
+  &__email {
     margin-bottom: 37px;
     font-size: 18px;
     font-weight: 500;
     color: $color-blue;
     text-decoration: underline;
 
-    &:hover { // .profile-card
+    &:hover {
       text-decoration: none;
     }
 
@@ -151,7 +151,7 @@
     }
   }
 
-  &__title { // .profile-card__title
+  &__title {
     margin-bottom: 0;
     font-size: 28px;
     font-weight: 600;

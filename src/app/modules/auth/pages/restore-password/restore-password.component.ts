@@ -12,6 +12,7 @@ import { takeUntil } from 'rxjs/operators';
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-restore-password',
   templateUrl: './restore-password.component.html',
   styleUrls: ['./restore-password.component.scss']
@@ -58,7 +59,7 @@ export class RestorePasswordComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
     this.store.dispatch(new RestorePasswordClear());
   }

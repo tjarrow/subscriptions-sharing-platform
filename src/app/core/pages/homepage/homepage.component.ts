@@ -1,13 +1,15 @@
 import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { takeUntil, mergeMap } from 'rxjs/operators';
-import { SwiperConfigInterface, SwiperPaginationInterface, SwiperNavigationInterface, SwiperComponent } from 'ngx-swiper-wrapper';
+import { SwiperOptions } from 'swiper/types';
+import { SwiperComponent } from '@shared/components/swiper/swiper.component';
 import { Store, Select } from '@ngxs/store';
 import { Service } from "@core/models/service.model";
 import { GetServices } from '@store/app/app.actions';
 import { AppGetterState } from '@store/app/app-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-homepage',
   templateUrl: './homepage.component.html',
   styleUrls: ['./homepage.component.scss']
@@ -15,14 +17,14 @@ import { AppGetterState } from '@store/app/app-getter.state';
 export class HomepageComponent implements OnInit, OnDestroy {
   public isSwiperReady: boolean;
   public swiperIndex: number = 0;
-  public swiperConfig: SwiperConfigInterface;
-  private navigation: SwiperNavigationInterface = {
+  public swiperConfig: SwiperOptions;
+  private navigation = {
     nextEl: '.slider__navbutton--next',
     prevEl: '.slider__navbutton--prev',
     disabledClass: 'slider__navbutton--disabled'
   };
 
-  private pagination: SwiperPaginationInterface = {
+  private pagination = {
     el: '.slider__pagination',
     clickable: true,
     bulletElement: 'button',
@@ -73,13 +75,13 @@ export class HomepageComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 
   handleSwiperInit() {
-    const swiper = this.swiperRef.directiveRef.swiper();
-    if (swiper.currentBreakpoint == 1239 && swiper.slides.length <= 4) {
+    const swiper = this.swiperRef?.swiper;
+    if (swiper && Number(swiper.currentBreakpoint) === 1239 && swiper.slides.length <= 4) {
       swiper.allowSlidePrev = false;
       swiper.allowSlideNext = false;
     }
@@ -87,15 +89,11 @@ export class HomepageComponent implements OnInit, OnDestroy {
   }
 
   stopAutoplay() {
-    if (this.swiperRef) {
-      this.swiperRef.directiveRef.stopAutoplay();
-    }
+    this.swiperRef?.stopAutoplay();
   }
 
   startAutoplay() {
-    if (this.swiperRef) {
-      this.swiperRef.directiveRef.startAutoplay();
-    }
+    this.swiperRef?.startAutoplay();
   }
 
 }

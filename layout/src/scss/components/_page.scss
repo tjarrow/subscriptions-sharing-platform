@@ -11,7 +11,7 @@
   }
 
 
-  &__header { // .page__header
+  &__header {
     margin-bottom: 22px;
     font-size: 28px;
     line-height: 35px;
@@ -23,7 +23,7 @@
       line-height: 58px;
     }
 
-    &--with-button { // .page__header--with-button
+    &--with-button {
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -75,13 +75,13 @@
     }
   }
 
-  &--home { // .page--home
+  &--home {
     padding-top: 0;
     padding-bottom: 0;
     background-color: #fff;
   }
 
-  &--reset-password { // .page--reset-password
+  &--reset-password {
     background-color: #fff;
 
     @include respond-to(md) {

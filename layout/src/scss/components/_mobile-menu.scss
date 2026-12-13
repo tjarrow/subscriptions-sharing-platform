@@ -8,11 +8,11 @@
   -webkit-overflow-scrolling: touch;
 
   &--opening,
-  &--opened { // .mobile-menu--opening, .mobile-menu--opened
+  &--opened {
     display: flex;
   }
 
-  &__wrapper { // .mobile-menu__wrapper
+  &__wrapper {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -29,7 +29,7 @@
     }
   }
 
-  &__backdrop { // .mobile-menu__backdrop
+  &__backdrop {
     position: absolute;
     top: 0;
     right: 0;
@@ -39,14 +39,14 @@
     z-index: -1;
   }
 
-  &__top { // .mobile-menu__top
+  &__top {
     position: relative;
     display: flex;
     justify-content: center;
     padding: 16px 20px 34px;
   }
 
-  &__close { // .mobile-menu__close
+  &__close {
     position: absolute;
     top: 16px;
     right: 19px;
@@ -62,12 +62,12 @@
     cursor: pointer;
   }
 
-  &__bottom { // .mobile-menu__bottom
+  &__bottom {
     margin-top: auto;
     margin-bottom: 20px;
   }
 
-  &__copyright { // .mobile-menu__copyright
+  &__copyright {
     font-size: 16px;
     line-height: 28px;
     font-weight: 500;

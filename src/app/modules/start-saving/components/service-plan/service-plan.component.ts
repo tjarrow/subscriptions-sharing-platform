@@ -8,6 +8,7 @@ import { takeUntil } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 
 @Component({
+  standalone: false,
   selector: '[app-service-plan]',
   templateUrl: './service-plan.component.html',
   styleUrls: ['./service-plan.component.scss']
@@ -42,7 +43,7 @@ export class ServicePlanComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this._alive$.next();
+    this._alive$.next(undefined);
     this._alive$.complete();
   }
 }

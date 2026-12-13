@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 
 @Component({
+  standalone: false,
   selector: 'app-file-input-control',
   templateUrl: './file-input-control.component.html',
   styleUrls: ['./file-input-control.component.scss']

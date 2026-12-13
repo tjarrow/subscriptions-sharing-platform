@@ -37,7 +37,7 @@
     background-repeat: no-repeat;
   }
 
-  &__logo-wrapper { // .subscription-card__logo-wrapper
+  &__logo-wrapper {
     background-color: #fff;
     padding: 30px 15px 0;
     height: 100px;
@@ -50,7 +50,7 @@
     background-size: contain;
   }
 
-  &__logo { // .subscription-card__logo
+  &__logo {
     max-width: 100%;
 
     &--right-assimetric {
@@ -71,7 +71,7 @@
     align-items: center;
   }
 
-  &__tab-box { // .subscription-card__tab-box
+  &__tab-box {
     display: flex;
     justify-content: space-between;
     width: 100%;
@@ -116,7 +116,7 @@
   }
 
 
-  &__tab{ // .subscription-card__tab
+  &__tab{
     font-family: 'Montserrat', Arial, Helvetica, sans-serif;
     width: 50%;
     padding: 0 5px;
@@ -147,7 +147,7 @@
     }
   }
 
-  &__text { // .subscription-card__text
+  &__text {
     margin-bottom: 8px;
     font-size: 20px;
     font-weight: 600;
@@ -156,14 +156,14 @@
     text-align: center;
   }
 
-  &__cost { // .subscription-card__cost
+  &__cost {
     display: flex;
     justify-content: center;
     margin-bottom: 31px;
     font-size: 56px;
     font-weight: 600;
 
-    &--small { // .subscription-card__cost--small
+    &--small {
       font-size: 26px;
       line-height: 42px;
       color: #868a8d;
@@ -179,7 +179,7 @@
       }
     }
 
-    &--dollar { // .subscription-card__cost--dollar
+    &--dollar {
       color: $color-black;
     }
   }
@@ -199,7 +199,7 @@
     }
   }
 
-  &__content { // .subscription-card__content
+  &__content {
     box-sizing: border-box;
     width: 100%;
     flex: none;
@@ -220,7 +220,7 @@
     }
   }
 
-  &__counter-top { // .subscription-card__counter-top
+  &__counter-top {
     position: absolute;
     top: 14px;
     right: 16px;
@@ -239,7 +239,7 @@
     }
   }
 
-  &__type { // .subscription-card__type
+  &__type {
     margin-bottom: 0;
     padding: 8px 16px 20px;
     font-size: 16px;
@@ -258,7 +258,7 @@
     }
   }
 
-  &__description { // .subscription-card__description
+  &__description {
     padding: 0 16px 16px;
     font-size: 18px;
     line-height: 22px;
@@ -294,7 +294,7 @@
     background-color: #fff;
   }
 
-  &__price { // .subscription-card__price
+  &__price {
     padding-bottom: 21px;
     background-color: #fff;
   }
@@ -307,7 +307,7 @@
     padding: 0 16px 20px;
   }
 
-  &__owner { // .subscription-card__owner
+  &__owner {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -318,7 +318,7 @@
     background-color: #fff;
   }
 
-  &__owner-photo { // .subscription-card__owner-photo
+  &__owner-photo {
     width: 24px;
     height: 24px;
     margin-right: 8px;

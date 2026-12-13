@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-  // Form inputs
   document.querySelectorAll('.form-group').forEach((group) => {
     const input = group.querySelector('.form-group__input, .form-group__textarea');
     input.addEventListener('focus', () => {

@@ -27,7 +27,7 @@
     border-left-width: 3px;
   }
 
-  &--blue { //.button--blue
+  &--blue {
     background-color: $color-blue;
     border-color: $color-blue;
     color: #fff;
@@ -48,7 +48,7 @@
     }
   }
 
-  &--black { //.button--black
+  &--black {
     background-color: $color-black;
     border-color: $color-black;
     color: #fff;
@@ -67,7 +67,7 @@
     }
   }
 
-  &--outline-black { //.button--outline-black
+  &--outline-black {
     background-color: $color-transparent;
     border-color: $color-black;
     color: $color-black;
@@ -79,7 +79,7 @@
     }
   }
 
-  &--big { //.button--big
+  &--big {
     padding-top: 15px;
     padding-bottom: 15px;
     border-radius: 14px;
@@ -93,7 +93,7 @@
     }
   }
 
-  &--header { //.button--header
+  &--header {
     min-width: 90px;
     padding: 9px 10px 10px;
     font-size: 12px;
@@ -113,7 +113,7 @@
     }
   }
 
-  &--hero { //.button--hero
+  &--hero {
     min-width: 172px;
     padding-top: 15px;
     padding-bottom: 15px;
@@ -129,17 +129,17 @@
     }
   }
 
-  &--subscription { //.button--subscription
+  &--subscription {
     min-width: 178px;
     font-size: 19px;
   }
 
-  &--subscription { // .button--subscription
+  &--subscription {
     min-width: 178px;
     font-size: 19px;
   }
 
-  &--modal-submit { // .button--modal-submit
+  &--modal-submit {
     display: block;
     width: 174px;
     margin: 0 auto;
@@ -148,7 +148,7 @@
     font-size: 18px;
   }
 
-  &--saving { // .button--saving
+  &--saving {
     min-width: 154px;
     padding: 13px 25px 13px;
     font-size: 18px;
@@ -160,7 +160,7 @@
     }
   }
 
-  &--get-support { // .button--get-support
+  &--get-support {
     min-width: 170px;
     padding: 17px 14px;
     letter-spacing: -0.02em;
@@ -171,13 +171,13 @@
     }
   }
 
-  &--submit-slot { // .button--submit-slot
+  &--submit-slot {
     min-width: 176px;
     padding: 16px 25px 17px;
     font-size: 19px;
   }
 
-  &--blue-close { // .button--blue-close
+  &--blue-close {
     min-width: 17px;
     margin-bottom: 32px;
     padding: 16px 25px;
@@ -228,7 +228,7 @@
     background-color: rgba(#fff, .5);
   }
 
-   &--transparent-black { // .button--transparent-black
+   &--transparent-black {
     background-color: $color-transparent;
     border-color: $color-transparent;
 
@@ -239,7 +239,7 @@
     }
   }
 
-  &--half { // .button--half
+  &--half {
     flex-grow: 1;
     max-width: calc(50% - 10px);
     padding-top: 12px;
@@ -252,7 +252,7 @@
     }
   }
 
-  &--red { // .button--red
+  &--red {
     background-color: $color-red;
     border-color: $color-red;
     color: #fff;
@@ -264,7 +264,7 @@
 
   }
 
-  &--chat-submit { // .button--chat-submit
+  &--chat-submit {
     display: block;
     width: 90px;
     margin-left: auto;
@@ -280,7 +280,7 @@
     }
   }
 
-  &--profile-edit { // .button--profile-edit
+  &--profile-edit {
     min-width: 119px;
     padding: 12px 22px;
     font-size: 14px;
@@ -292,7 +292,7 @@
     }
   }
 
-  &--change-password { // .button--change-password
+  &--change-password {
     padding: 12px 22px;
     font-size: 14px;
 
@@ -311,7 +311,7 @@
     }
   }
 
-  &--profile-header { // .button--profile-header
+  &--profile-header {
     margin-top: 22px;
     padding-top: 12px;
     padding-bottom: 12px;
@@ -325,7 +325,7 @@
     }
   }
 
-  &--card-add { // .button--card-add
+  &--card-add {
     padding: 11px 16px 12px;
 
     @include respond-to(md) {
@@ -333,7 +333,7 @@
     }
   }
 
-  &--profile-payment-method { // .button--profile-payment-method
+  &--profile-payment-method {
     margin-top: 26px;
     padding: 12px 30px 12px;
 

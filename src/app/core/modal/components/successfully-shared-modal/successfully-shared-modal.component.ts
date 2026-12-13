@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ModalService } from "@shared/services/modal/modal.service";
 
 @Component({
+  standalone: false,
   selector: 'app-successfully-shared-modal',
   templateUrl: './successfully-shared-modal.component.html',
   styleUrls: ['./successfully-shared-modal.component.scss']

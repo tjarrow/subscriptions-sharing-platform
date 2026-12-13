@@ -11,7 +11,6 @@
 
 function setBodyOverflowHidden() {
 	const scrollbarWidth = (window.innerWidth - document.documentElement.clientWidth);
-	// Add scrollbar padding
 	document.body.classList.add('overflow-hidden');
 	document.body.style.paddingRight = scrollbarWidth + 'px';
 	document.querySelector('.header').style.paddingRight = scrollbarWidth + 'px';

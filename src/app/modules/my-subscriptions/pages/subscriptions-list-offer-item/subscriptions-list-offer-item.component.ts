@@ -3,6 +3,7 @@ import { MySubscriptionsService } from "../../services/my-subscriptions-service"
 import { SubscriptionOffer } from "@core/models/subscription-offer.model";
 
 @Component({
+  standalone: false,
   selector: 'app-subscriptions-list-offer-item',
   templateUrl: './subscriptions-list-offer-item.component.html',
   styleUrls: ['./subscriptions-list-offer-item.component.scss']

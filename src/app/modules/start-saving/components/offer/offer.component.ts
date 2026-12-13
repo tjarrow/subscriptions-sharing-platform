@@ -3,6 +3,7 @@ import { Offer } from '@core/models/offers.model';
 import { environment } from "src/environments/environment";
 
 @Component({
+  standalone: false,
   selector: 'app-offer',
   templateUrl: './offer.component.html',
   styleUrls: ['./offer.component.scss']

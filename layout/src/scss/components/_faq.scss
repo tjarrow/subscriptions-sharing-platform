@@ -20,19 +20,19 @@
     padding-bottom: 16px;
   }
 
-	&__box { // .faq__box
+	&__box {
 		max-width: 1032px;
 		margin: 0 auto;
 	}
 
-	&__question-box { // .faq__question-box
+	&__question-box {
 		display: flex;
 		flex-direction: row;
 		color: $color-black;
 		text-decoration: none;
 	}
 
-	&__icon-box { // .faq__icon-box
+	&__icon-box {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
@@ -50,7 +50,7 @@
 		}
 	}
 
-	&__icon { // .faq__icon
+	&__icon {
 		width: 16px;
 		height: 16px;
 		transition: transform .25s ease-in-out;
@@ -61,7 +61,7 @@
 		}
 	}
 
-	&__question { // .faq__question
+	&__question {
     min-height: 32px;
     padding-top: 4px;
     font-size: 16px;
@@ -76,7 +76,7 @@
     }
 	}
 
-	&__answer-box { // .faq__answer-box
+	&__answer-box {
     font-size: 16px;
     line-height: 1.6;
     padding-left: 0;
@@ -94,7 +94,7 @@
 		}
 	}
 
-	&__answer { // .faq__answer
+	&__answer {
     margin: 0 0 5px;
 		padding-top: 16px;
 

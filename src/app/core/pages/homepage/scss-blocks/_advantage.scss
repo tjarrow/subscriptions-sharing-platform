@@ -1,7 +1,6 @@
 .advantage {
   text-align: center;
 
-  //.advantage__icon-wrapper
   &__icon-wrapper {
     display: flex;
     justify-content: center;
@@ -14,12 +13,10 @@
     }
   }
 
-  //.advantage__icon
   &__icon {
     max-width: 100%;
   }
 
-  //.advantage__title
   &__title {
     margin-bottom: 17px;
     font-size: 21px;
@@ -31,7 +28,6 @@
     }
   }
 
-  //.advantage__text
   &__text {
     font-size: 18px;
     line-height: 1.35;

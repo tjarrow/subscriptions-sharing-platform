@@ -15,11 +15,11 @@
     pointer-events: none;
   }
 
-  &__input {//.checkbox__input
+  &__input {
     display: none;
   }
 
-  &__data {//.checkbox__data
+  &__data {
     display: inline;
     position: relative;
     padding-left: 30px;
@@ -48,7 +48,7 @@
     }
   }
 
-  &__check { // .checkbox__check
+  &__check {
     position: absolute;
     top: 0px;
     left: 1px;
@@ -69,7 +69,7 @@
     }
   }
 
-  &__link { // .checkbox__link
+  &__link {
     color: $color-blue;
     text-decoration: underline;
 

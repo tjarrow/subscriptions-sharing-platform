@@ -4,6 +4,7 @@ import { Logout } from '@store/auth/auth.actions';
 import { ModalService } from '@shared/services/modal/modal.service';
 
 @Component({
+  standalone: false,
   selector: 'app-sign-out-modal',
   templateUrl: './sign-out-modal.component.html',
   styleUrls: ['./sign-out-modal.component.scss']

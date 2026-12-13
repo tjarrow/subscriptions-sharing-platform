@@ -8,6 +8,7 @@ import { SubscriptionType } from "@core/models/subscription-type.model"
 import { Observable } from "rxjs";
 
 @Component({
+  standalone: false,
   selector: 'app-cancel-subscription-modal',
   templateUrl: './cancel-subscription-modal.component.html',
   styleUrls: ['./cancel-subscription-modal.component.scss']

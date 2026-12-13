@@ -11,6 +11,7 @@ import { AuthGetterState } from '@store/auth/auth-getter.state';
 import { AppGetterState } from '@store/app/app-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-notification-bar',
   templateUrl: './notification-bar.component.html',
   styleUrls: ['./notification-bar.component.scss'],
@@ -73,7 +74,7 @@ export class NotificationBarComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 

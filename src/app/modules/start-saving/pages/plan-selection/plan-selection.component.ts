@@ -15,6 +15,7 @@ import { AuthGetterState } from '@store/auth/auth-getter.state';
 import { AppGetterState } from '@store/app/app-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-plan-selection',
   templateUrl: './plan-selection.component.html',
   styleUrls: ['./plan-selection.component.scss'],
@@ -77,7 +78,7 @@ export class PlanSelectionComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 
@@ -115,8 +116,10 @@ export class PlanSelectionComponent implements OnInit, OnDestroy {
     this.store.dispatch(new GetSupport({
       email: this.userEmail,
       message: `Could you notify me, please, when ${this.currentService} offers will appear? Thank you!`
-    })).pipe(take(1)).subscribe(store => {
-      if (store.app.supportRequestedSuccess) {
+    })).pipe(take(1)).subscribe(() => {
+      const supportRequestedSuccess = this.store.selectSnapshot(AppGetterState.supportRequestedSuccess);
+      const supportRequestedError = this.store.selectSnapshot(AppGetterState.supportRequestedError);
+      if (supportRequestedSuccess) {
         this.store.dispatch([
           new NotifyUser({
             message: 'Your request sent.<br> We will get you to know when something appears. Thank you!',
@@ -125,7 +128,7 @@ export class PlanSelectionComponent implements OnInit, OnDestroy {
           }),
           new ClearGettingSupportState()
         ]);
-      } else if (store.app.supportRequestedError) {
+      } else if (supportRequestedError) {
         this.store.dispatch([
           new NotifyUser({
             message: 'We are so sorry — some error was happened. Try again later.',

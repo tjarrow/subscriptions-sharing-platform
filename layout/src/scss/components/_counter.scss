@@ -1,9 +1,9 @@
-.counter { // .counter
+.counter {
   margin-bottom: 0;
   font-weight: 700;
   text-align: left;
 
-  &__number { // .counter__number
+  &__number {
     display: inline-block;
     font-size: 35px;
 
@@ -16,7 +16,7 @@
     }
   }
 
-  &__separator { // .counter__separator
+  &__separator {
     display: inline-block;
     font-size: 21px;
     color: #8A8E91;
@@ -27,7 +27,7 @@
     }
   }
 
-  &__total { // .counter__total
+  &__total {
     display: inline-block;
     font-size: 21px;
     line-height: 0.85;
@@ -39,13 +39,13 @@
     }
   }
 
-  &__total-words { // .counter__total-words
+  &__total-words {
     display: inline-block;
     margin-left: 2px;
     font-size: 12px;
     line-height: 11px;
 
-    &--small { // .counter__total-words--small
+    &--small {
       font-size: 9px;
       line-height: 9px;
     }

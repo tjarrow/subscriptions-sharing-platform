@@ -22,13 +22,10 @@ module.exports = function(extensions){
             const data = file.contents.toString()
                     .split('\n')
                     .map(function(line){
-                        // Вне <picture/>?
                         if (line.indexOf('<picture') + 1) inPicture = true;
                         if (line.indexOf('</picture') + 1) inPicture = false;
 
-                        // Проверяем есть ли <img/>
                         if ((line.indexOf('<img') + 1) && !inPicture) {
-                          // Новый урл с .webp
                           const Re = /<img([^>]*)src=\"(\S+)\"([^>]*)>/ig;
                           const regexpArray = Re.exec(line);
                           const imgTag = regexpArray[0];

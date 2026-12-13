@@ -17,7 +17,7 @@
     min-height: 212px;
   }
 
-  &--with-price { // .market-service--with-price
+  &--with-price {
     min-height: 295px;
 
     @include respond-to(md) {
@@ -30,7 +30,7 @@
     transform: scale(1.1);
   }
 
-  &__img { // .market-service__img
+  &__img {
     max-width: 100%;
 
     .market-service--with-price & {

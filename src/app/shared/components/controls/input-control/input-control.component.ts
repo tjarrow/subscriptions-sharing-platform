@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, Input, ViewChild, ElementRef } from '
 import { AbstractControl } from '@angular/forms';
 
 @Component({
+  standalone: false,
   selector: 'app-input-control',
   templateUrl: './input-control.component.html',
   styleUrls: ['./input-control.component.scss']

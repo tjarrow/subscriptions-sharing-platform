@@ -4,11 +4,11 @@
   margin-bottom: 8px;
   padding-bottom: 20px;
 
-  &__wrapper { // .input-control__wrapper
+  &__wrapper {
     position: relative;
   }
 
-  &__input { // .input-control__input
+  &__input {
     display: block;
     width: 100%;
     padding: 27px 15px 9px;
@@ -48,7 +48,7 @@
     }
   }
 
-  &__label { // .input-control__label
+  &__label {
     position: absolute;
     top: 21px;
     left: 16px;
@@ -75,7 +75,7 @@
     }
   }
 
-  &__message { // .input-control__message
+  &__message {
     position: absolute;
     left: 0;
     bottom: -16px;

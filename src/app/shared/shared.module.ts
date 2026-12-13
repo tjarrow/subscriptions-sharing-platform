@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
-import { SwiperModule } from 'ngx-swiper-wrapper';
+import { SwiperComponent } from './components/swiper/swiper.component';
 import { SvgIconComponent } from './components/svg-icon/svg-icon.component';
 import { AppHeaderComponent } from './components/app-header/app-header.component';
 import { AppFooterComponent } from './components/app-footer/app-footer.component';
@@ -30,7 +30,8 @@ import { GetSinglePlanPricePipe } from './pipes/get-single-plan-price.pipe';
   exports: [
     SvgIconComponent,
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
+    TranslateDirective,
     ReactiveFormsModule,
     FormsModule,
     AppHeaderComponent,
@@ -39,7 +40,7 @@ import { GetSinglePlanPricePipe } from './pipes/get-single-plan-price.pipe';
     SpinnerComponent,
     SubscriptionCardComponent,
     ModalComponent,
-    SwiperModule,
+    SwiperComponent,
     InputControlComponent,
     PasswordControlComponent,
     CreatePasswordControlComponent,
@@ -57,11 +58,11 @@ import { GetSinglePlanPricePipe } from './pipes/get-single-plan-price.pipe';
   ],
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
+    TranslateDirective,
     ReactiveFormsModule,
     FormsModule,
-    RouterModule,
-    SwiperModule
+    RouterModule
   ],
   declarations: [
     SvgIconComponent,
@@ -85,6 +86,7 @@ import { GetSinglePlanPricePipe } from './pipes/get-single-plan-price.pipe';
     TextareaControlComponent,
     SnakeCasePipe,
     GetSinglePlanPricePipe,
+    SwiperComponent,
   ]
 })
 export class SharedModule {

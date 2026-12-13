@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { InputControlComponent } from '../input-control/input-control.component'
 
 @Component({
+  standalone: false,
   selector: 'app-password-control',
   templateUrl: './password-control.component.html',
   styleUrls: ['../input-control/input-control.component.scss', './password-control.component.scss']

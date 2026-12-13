@@ -1,5 +1,4 @@
 export enum ModalPath {
-  // global modals
   SignIn = "signIn",
   SignUp = "signUp",
   ForgotPassword = "forgotPassword",
@@ -8,7 +7,6 @@ export enum ModalPath {
   SuccessfullyChanged = "successfullyChanged",
   SignOut = "signOut",
 
-  // profile modals
   DeleteProfileImage = "deleteProfileImage",
   EditUserInfo = 'editUserInfo',
   ChangePassword = 'changePassword',

@@ -16,7 +16,7 @@
   text-align: center;
   transition: background-color 0.2s;
 
-  &--google { // .brand-button--google
+  &--google {
     background-color: #4285f4;
 
     &:hover {
@@ -24,7 +24,7 @@
     }
   }
 
-  &--facebook { // .brand-button--facebook
+  &--facebook {
     background-color: #4064ac;
 
     &:hover {
@@ -32,7 +32,7 @@
     }
   }
 
-  &__icon { // .brand-button__icon
+  &__icon {
     position: absolute;
 
     .brand-button--google & {

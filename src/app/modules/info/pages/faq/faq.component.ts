@@ -3,6 +3,7 @@ import { FaqList, FaqItem } from '@core/models/faq-list.models'
 import { trigger, state, style, animate, transition } from '@angular/animations';
 
 @Component({
+  standalone: false,
   selector: 'app-faq-page',
   templateUrl: './faq.component.html',
   styleUrls: ['./faq.component.scss'],

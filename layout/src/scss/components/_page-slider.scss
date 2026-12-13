@@ -9,21 +9,21 @@
 	overflow: hidden;
 	transition: height .35s ease-in-out;
 
-	&__item { // .page-slider__item
+	&__item {
 		width: 100%;
 		flex: none;
 		overflow: hidden;
 		transition: transform .35s ease-in-out;
 
-		.page-slider--slide-1 & { // .page-slider--slide-1
+		.page-slider--slide-1 & {
 			transform: translateX(0);
 		}
 
-		.page-slider--slide-2 & { // .page-slider--slide-2
+		.page-slider--slide-2 & {
 			transform: translateX(-100%);
 		}
 
-		.page-slider--slide-3 & { // .page-slider--slide-3
+		.page-slider--slide-3 & {
 			transform: translateX(-200%);
 		}
 	}

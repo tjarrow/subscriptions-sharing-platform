@@ -3,6 +3,7 @@ import { Store } from '@ngxs/store';
 import { ShowSupportForm } from '@store/app/app.actions';
 
 @Component({
+  standalone: false,
   selector: 'app-support-section',
   templateUrl: './support-section.component.html',
   styleUrls: ['./support-section.component.scss']

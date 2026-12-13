@@ -16,12 +16,12 @@
     padding: 0 23px;
   }
 
-  &--opened { // .user-menu--opened
+  &--opened {
     box-shadow: 0 0 20px rgba(#000, 0.06), 0 5px 7px rgba(#000, 0.04);
     background-color: #F5F8FA;
   }
 
-  &__toggle { // .user-menu__toggle
+  &__toggle {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -45,13 +45,13 @@
     }
   }
 
-  &__burger { // .user-menu__burger
+  &__burger {
     .user-menu--opened & {
       display: none;
     }
   }
 
-  &__cross { // .user-menu__cross
+  &__cross {
     display: none;
 
     .user-menu--opened & {
@@ -59,7 +59,7 @@
     }
   }
 
-  &__name { // .user-menu__name
+  &__name {
     display: none;
     font-size: 16px;
     line-height: 19px;

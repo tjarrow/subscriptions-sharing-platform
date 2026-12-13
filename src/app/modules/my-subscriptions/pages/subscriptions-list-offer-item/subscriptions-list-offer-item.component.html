@@ -24,6 +24,11 @@
             <span id="{{subscriptionOfferSlotIndex}}" *ngIf="mySubscriptionsService.currentSubscriptionSlotIndex === subscriptionOfferSlotIndex
             && mySubscriptionsService.currentSubscriptionIndex === subscriptionOfferIndex && slot.buyer" class="subscription-offer-card__subscriber-name-prompt">
               {{mySubscriptionsService.getSubscriberName(slot)}}
+              <span *ngIf="mySubscriptionsService.currentSubscriptionSlotIndex === subscriptionOfferSlotIndex
+            && mySubscriptionsService.currentSubscriptionIndex === subscriptionOfferIndex && slot.buyer
+            && mySubscriptionsService.isCurrentUser"
+                [ngStyle]="{'color': 'red'}"
+              >mine</span>
             </span>
           <div (mouseover)="mySubscriptionsService.getCurrentSubscriptionAndSlotIndices(subscriptionOfferSlotIndex, subscriptionOfferIndex)"
                (mouseleave)="mySubscriptionsService.currentSubscriptionIndex = null"

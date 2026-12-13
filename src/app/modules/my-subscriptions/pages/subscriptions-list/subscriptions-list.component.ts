@@ -11,6 +11,7 @@ import { Router } from "@angular/router";
 import { SubscriptionsGetterState } from "@store/app/subscriptions-getter.state";
 
 @Component({
+  standalone: false,
   selector: 'app-subscriptions-list',
   templateUrl: './subscriptions-list.component.html',
   styleUrls: ['./subscriptions-list.component.scss']
@@ -44,7 +45,7 @@ export class SubscriptionsListComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
   }
 

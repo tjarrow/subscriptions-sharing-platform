@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { AppGetterState } from '@store/app/app-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-support-button',
   templateUrl: './support-button.component.html',
   styleUrls: ['./support-button.component.scss'],

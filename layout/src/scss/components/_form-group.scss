@@ -15,11 +15,11 @@
     }
   }
 
-  &__wrapper { // .form-group__wrapper
+  &__wrapper {
     position: relative;
   }
 
-  &__label { // .form-group__label
+  &__label {
     position: absolute;
     top: 21px;
     left: 16px;
@@ -46,7 +46,7 @@
   }
 
   &__input,
-  &__textarea { // .form-group__input, .form-group__textarea
+  &__textarea {
     display: block;
     width: 100%;
     padding: 27px 15px 9px;
@@ -76,12 +76,12 @@
     }
   }
 
-  &__textarea { // .form-group__textarea
+  &__textarea {
     min-height: 162px;
     resize: none;
   }
 
-  &__error { // .form-group__error
+  &__error {
     position: absolute;
     left: 0;
     bottom: -16px;
@@ -96,7 +96,7 @@
     }
   }
 
-  &__button { // .form-group__button
+  &__button {
     position: absolute;
     top: 13px;
     right: 10px;
@@ -116,7 +116,7 @@
     }
   }
 
-  &__checked { // .form-group__checked
+  &__checked {
     position: absolute;
     top: 15px;
     right: 15px;

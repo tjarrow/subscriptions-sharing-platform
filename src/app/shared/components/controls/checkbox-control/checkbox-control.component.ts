@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 
 @Component({
+  standalone: false,
   selector: 'app-checkbox-control',
   templateUrl: './checkbox-control.component.html',
   styleUrls: ['./checkbox-control.component.scss']

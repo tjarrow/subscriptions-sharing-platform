@@ -12,25 +12,25 @@
     height: 80px;
   }
 
-  &__user-actions { // .header__user-actions
+  &__user-actions {
     display: flex;
     margin-left: auto;
   }
 
-  &__user-menu { // .header__user-menu
+  &__user-menu {
     display: flex;
     align-items: center;
     height: 100%;
     margin-left: auto;
   }
 
-  &--white { // .header--white
+  &--white {
     border-bottom: 1px solid #e4e6e8;
     background-color: #fff;
     box-shadow: 0 1px 12px rgba(#000, 0.08);
   }
 
-  &--shadow { // .header--shadow
+  &--shadow {
     border-bottom: 1px solid #e4e6e8;
     box-shadow: 0 1px 12px rgba(#000, 0.08);
   }

@@ -10,7 +10,7 @@
     margin-bottom: 34px;
   }
 
-  &__item { // .tabs__item
+  &__item {
     display: inline-block;
     padding: 0 9px;
 
@@ -19,7 +19,7 @@
     }
   }
 
-  &__link { // .tabs__link
+  &__link {
     display: flex;
     padding: 10px 12px 11px;
     font-size: 14px;
@@ -39,7 +39,7 @@
       font-size: 18px;
     }
 
-    &--active { // .tabs__link--active
+    &--active {
       pointer-events: none;
       opacity: 1;
     }

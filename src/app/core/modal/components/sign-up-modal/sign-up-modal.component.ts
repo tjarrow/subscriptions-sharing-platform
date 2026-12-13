@@ -12,6 +12,7 @@ import { shareitEmailValidator } from '@shared/validators/shareit-email.validato
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-sign-up-modal',
   templateUrl: './sign-up-modal.component.html',
   styleUrls: ['./sign-up-modal.component.scss']
@@ -42,7 +43,7 @@ export class SignUpModalComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
     this.store.dispatch(new ClearRegister());
   }

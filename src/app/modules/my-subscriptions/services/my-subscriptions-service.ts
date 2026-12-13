@@ -13,6 +13,7 @@ import {SubscriptionType} from "@core/models/subscription-type.model";
 export class MySubscriptionsService {
   public currentSubscriptionSlotIndex: number;
   public currentSubscriptionIndex: number;
+  public isCurrentUser = false;
   public maxSubscribersNumberToDisplay = 4;
 
   constructor(private modalService: ModalService) { }
@@ -33,22 +34,19 @@ export class MySubscriptionsService {
     return `assets/images/services/${service.name.toLowerCase()}.svg`;
   }
 
-  getSubscriberImg(slot: SubscriptionSlot): string {
-    if (slot.buyer && slot.buyer.logoUrl) {
-      return slot.buyer.logoUrl
-    }
-  }
-
   getSubscriberName(slot: SubscriptionSlot): string {
     const currentUserEmail = JSON.parse(localStorage.getItem('auth.email'));
     if (slot.buyer) {
       if (slot.buyer.email == currentUserEmail) {
-        return `It is mine`;
+        this.isCurrentUser = true;
+        return `It is`;
       }
       const lastNameLetter = slot.buyer.last_name[0];
       return `${slot.buyer.first_name} ${lastNameLetter}`;
     }
   }
+
+
 
   displayCurrentNumberOfSubscribers(slots: SubscriptionSlot[]): string {
     const subscribersNum = slots.length;

@@ -11,6 +11,7 @@ import { SetAvatar, ClearAvatarState } from '@store/auth/auth.actions';
 import { AuthGetterState } from '@store/auth/auth-getter.state';
 
 @Component({
+  standalone: false,
   selector: 'app-personal-info',
   templateUrl: './personal-info.component.html',
   styleUrls: ['./personal-info.component.scss']
@@ -44,7 +45,7 @@ export class PersonalInfoComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.alive$.next();
+    this.alive$.next(undefined);
     this.alive$.complete();
     this.window.removeEventListener('click', this.handleOutsideClick);
   }

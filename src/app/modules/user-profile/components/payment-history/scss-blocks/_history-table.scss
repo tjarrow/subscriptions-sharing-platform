@@ -13,7 +13,7 @@
     content: '';
   }
 
-  &__row { // .history-table__row
+  &__row {
     display: grid;
     grid-template-columns: auto auto;
     grid-template-rows: repeat(2, auto);
@@ -28,7 +28,7 @@
     }
   }
 
-  &__logo { // .history-table__logo
+  &__logo {
     grid-row: 1/2;
     grid-column: 1/2;
     padding-top: 5px;
@@ -43,12 +43,12 @@
     font-size: 17px;
   }
 
-  &__logo-image { // .history-table__logo-image
+  &__logo-image {
     width: 100%;
     max-width: 80px;
   }
 
-  &__state { // .history-table__state
+  &__state {
     grid-row: 2/2;
     grid-column: 1/2;
 
@@ -58,14 +58,14 @@
     }
   }
 
-  &__status { // .history-table__status
+  &__status {
     margin-bottom: 0;
     font-size: 16px;
     font-weight: 600;
     text-transform: capitalize;
   }
 
-  &__date { // .history-table__date
+  &__date {
     margin-bottom: 0;
     font-size: 12px;
     font-weight: 600;
@@ -76,11 +76,11 @@
     }
   }
 
-  &__time { // .history-table__time
+  &__time {
     color: #c3c5c6;
   }
 
-  &__price { // .history-table__price
+  &__price {
     grid-row: 1/2;
     grid-column: 2/2;
     margin-bottom: 0;
@@ -98,11 +98,11 @@
     }
   }
 
-  &__price-gray { // .history-table__price-gray
+  &__price-gray {
     color: #72777a;
   }
 
-  &__card { // .history-table__card
+  &__card {
     grid-row: 2/2;
     grid-column: 2/2;
     font-size: 19px;

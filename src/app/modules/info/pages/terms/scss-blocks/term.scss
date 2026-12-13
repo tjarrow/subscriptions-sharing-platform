@@ -1,5 +1,5 @@
 .term {
-  &__title { // .term__title
+  &__title {
     margin-bottom: 17px;
     font-size: 18px;
     font-weight: 600;
@@ -10,20 +10,20 @@
     }
   }
 
-  &__text { // .term__text
+  &__text {
     margin-bottom: 17px;
     font-size: 16px;
     line-height: 1.35;
   }
 
-  &__text-bold { // .term__text-bold
+  &__text-bold {
     margin-bottom: 17px;
     font-size: 16px;
     font-weight: 700;
     line-height: 1.35;
   }
 
-  &__link { // .term__link
+  &__link {
     color: $color-blue;
     text-decoration: none;
 
@@ -33,17 +33,17 @@
     }
   }
 
-  &__table { // .term__table
+  &__table {
     margin-bottom: 17px;
     border-collapse: collapse;
     background-color: rgba(#fff, 0);
   }
 
-  &__table-cell {  // .term__table-cell
+  &__table-cell {
     padding: 6px 24px 6px 0;
   }
 
-  &__list { // .term__list
+  &__list {
     margin-bottom: 17px;
   }
 }

@@ -10,7 +10,7 @@
     margin: 0;
   }
 
-  &__navbutton { // .slider__navbutton
+  &__navbutton {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -33,7 +33,7 @@
     }
 
 
-    &--prev { // .slider__navbutton--prev
+    &--prev {
       transform: translateX(-30px) scaleX(-1);
       left: 0;
 
@@ -51,7 +51,7 @@
     }
 
 
-    &--next { // .slider__navbutton--next
+    &--next {
       transform: translateX(30px);
       right: 0;
 
@@ -69,7 +69,7 @@
     }
 
 
-    &--disabled { // .slider__navbutton--disabled
+    &--disabled {
       opacity: 0;
       pointer-events: none;
     }
@@ -83,7 +83,7 @@
     }
   }
 
-  &__pagination { // .slider__pagination
+  &__pagination {
     display: flex;
     justify-content: center;
     margin: 0 -5px;
@@ -108,7 +108,7 @@
       background-color: #c4c4c4;
       transition: background-color 0.2s;
 
-      &--active { // .slider__bullet--active
+      &--active {
         background-color: $color-blue;
       }
     }
